@@ -58,6 +58,7 @@ const SignUpForm = () => {
 
   // Handle registration
   const handleSignUp = async (e: FormEvent<HTMLFormElement>) => {
+
     e.preventDefault();
 
 
@@ -114,11 +115,12 @@ const SignUpForm = () => {
 
   return (
 
-     <FormEntrance>
+    <FormEntrance>
 
       <div className="w-full max-w-2xl">
 
-    <AnimatedItem>
+        <AnimatedItem direction="up">
+
       <SignUpHeader />
     </AnimatedItem>
 
@@ -126,7 +128,7 @@ const SignUpForm = () => {
       <form onSubmit={handleSignUp} className="space-y-6">
 
         {/* Name and Email */}
-        <AnimatedItem>
+        <AnimatedItem direction="left">
           <SignUpFields
             name={name}
             email={email}
@@ -136,7 +138,7 @@ const SignUpForm = () => {
         </AnimatedItem>
 
         {/* Password */}
-        <AnimatedItem>
+         <AnimatedItem direction="right">
           <PasswordField
             password={password}
             setPassword={setPassword}
@@ -144,7 +146,7 @@ const SignUpForm = () => {
         </AnimatedItem>
 
         {/* Profile Image */}
-        <AnimatedItem>
+         <AnimatedItem direction="left">
           <ProfileImageField
             imageUrl={imageUrl}
             setImageUrl={setImageUrl}
@@ -156,7 +158,7 @@ const SignUpForm = () => {
         </AnimatedItem>
 
         {/* Role */}
-        <AnimatedItem>
+        <AnimatedItem direction="right">
           <AccountRoleSelector
             role={role}
             setRole={setRole}
@@ -165,16 +167,19 @@ const SignUpForm = () => {
 
         {/* Submit */}
         <div className="space-y-5 pt-1">
-          <AnimatedItem>
+
+          <AnimatedItem direction="up">
             <SignUpSubmitButton loading={loading} />
           </AnimatedItem>
 
            {/* Google Sign In */}
-           <AnimatedItem>
+           <AnimatedItem direction="up">
             <GoogleSignInButton />
           </AnimatedItem>
 
         {/* Login link */}
+        
+          <AnimatedItem direction="up">
           <p className="text-center text-sm text-[#806C5D] dark:text-[#C5AD99]">
             Already have an account?{" "}
             <Link
@@ -184,6 +189,9 @@ const SignUpForm = () => {
               Sign In
             </Link>
           </p>
+
+          </AnimatedItem>
+
         </div>
 
       </form>

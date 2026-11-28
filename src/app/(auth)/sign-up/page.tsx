@@ -3,23 +3,17 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import SignUpForm from "@/features/authentication/components/signUpForm/SignUpForm";
+import { AnimatedCard, FloatingDecoration } from "@/features/authentication/components/signUpFormUi/SignUpAnimations";
 
-import { AnimatedCard, FloatingDecoration } from "@/features/authentication/components/signUpForm/SignUpAnimations";
+import SignUpForm from "@/features/authentication/components/signUpFormUi/SignUpForm";
 
 
 const SignUpPage = () => {
 
   return (
-    
+
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-ivory px-4 transition-colors duration-300 dark:bg-[#211914] sm:px-6">
-
-      {/* Decorative background */}
-      {/* <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-antique-gold/10 blur-3xl" />
-
-      <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#A47D56]/10 blur-3xl" /> */}
-
-        {/* Animated Decorative Background */}
+      {/* Animated Decorative Background */}
       <FloatingDecoration className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-antique-gold/15 blur-3xl" />
 
       <FloatingDecoration className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#A47D56]/15 blur-3xl" />
@@ -45,9 +39,8 @@ const SignUpPage = () => {
           {/* Sign Up Card */}
           <AnimatedCard>
             <div className="rounded-3xl border border-beige bg-white/80 p-5 shadow-[0_20px_70px_rgba(56,40,32,0.07)] backdrop-blur-sm transition-colors duration-300 dark:border-mocha/50 dark:bg-[#2B211B]/85 sm:p-8 md:p-10 lg:p-12">
-
               <div className="mx-auto w-full max-w-2xl">
-                <SignUpForm />
+                <SignUpForm/>
               </div>
             </div>
           </AnimatedCard>
