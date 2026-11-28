@@ -1,13 +1,14 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
-
-//  Manage users
+export const metadata = createPageMetadata({
+  title: "Manage Users",
+  description: "View and manage couples and vendors using WedPlan.",
+  path: "/dashboard/admin/manage-users",
+  noIndex: true,
+});
 
 const ManageUsersPage = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  return <div />;
 };
 
 export default ManageUsersPage;

@@ -44,10 +44,12 @@ const DashboardHeader = ({
         <div className="flex items-start justify-between gap-4">
           {/* Page information */}
           <div className="min-w-0 flex-1">
-            <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A88C75] sm:text-xs">
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-soft-mocha sm:text-xs">
               <span>Your Workspace</span>
-              <span className="text-[#B99A75]">/</span>
+              <span className="text-antique-gold">/</span>
+
               <span>{resolvedRole}</span>
+
             </div>
 
             <h1 className="font-heading text-3xl leading-tight text-[#382820] dark:text-[#FAF6EF] sm:text-4xl">

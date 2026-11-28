@@ -1,14 +1,15 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
+export const metadata = createPageMetadata({
+  title: "My Bookings",
+  description:
+    "View and manage all of your wedding service bookings on WedPlan.",
+  path: "/dashboard/customer/my-bookings",
+  noIndex: true,
+});
 
-// # Customer's bookings
-
-const CustomerBookingsPage
- = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+const CustomerBookingsPage = () => {
+  return <div />;
 };
 
 export default CustomerBookingsPage;

@@ -70,6 +70,7 @@ const Navbar = () => {
                 <SignUpButton />
               </>
             ))}
+            
         </div>
 
         {/* Mobile actions */}

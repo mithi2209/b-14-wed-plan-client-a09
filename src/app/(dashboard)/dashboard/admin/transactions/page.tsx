@@ -1,13 +1,14 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
-
-//  View transactions
+export const metadata = createPageMetadata({
+  title: "Transactions",
+  description: "Track payments and transactions across WedPlan.",
+  path: "/dashboard/admin/transactions",
+  noIndex: true,
+});
 
 const ViewTransactionsPage = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  return <div />;
 };
 
 export default ViewTransactionsPage;

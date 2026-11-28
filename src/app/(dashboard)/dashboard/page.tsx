@@ -1,14 +1,14 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
-// Dashboard home (/dashboard)
+export const metadata = createPageMetadata({
+  title: "Dashboard",
+  description: "Your WedPlan dashboard overview.",
+  path: "/dashboard",
+  noIndex: true,
+});
 
-
-
-const page = () => {
-    return (
-        <div>
-        
-        </div>
-    );
+const DashboardPage = () => {
+  return <div />;
 };
 
-export default page;
+export default DashboardPage;

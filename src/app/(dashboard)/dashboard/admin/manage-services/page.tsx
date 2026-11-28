@@ -1,14 +1,14 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
-
-
-//  Manage all services
+export const metadata = createPageMetadata({
+  title: "Manage Services",
+  description: "Review and manage every wedding service listed on WedPlan.",
+  path: "/dashboard/admin/manage-services",
+  noIndex: true,
+});
 
 const ManageAllServicesPage = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  return <div />;
 };
 
 export default ManageAllServicesPage;

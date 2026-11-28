@@ -1,14 +1,15 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
-
-//  Manage booking requests
-
+export const metadata = createPageMetadata({
+  title: "Booking Requests",
+  description:
+    "Review and respond to booking requests from couples on WedPlan.",
+  path: "/dashboard/vendor/booking-requests",
+  noIndex: true,
+});
 
 const ManageBookingRequest = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  return <div />;
 };
 
 export default ManageBookingRequest;

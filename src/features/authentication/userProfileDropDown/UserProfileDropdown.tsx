@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { ChevronDown, LayoutDashboard, LogOut, Settings2 } from "lucide-react";
 
 import {
@@ -56,25 +57,31 @@ const UserProfileDropdown = ({
 
   // handle sign out
   const handleSignOut = async () => {
-    if (isSigningOut) {
-      return;
-    }
-
     try {
+      setIsSigningOut(true);
+
       if (onSignOut) {
         await onSignOut();
-        return;
+      } 
+      else {
+        const { error } = await authClient.signOut();
+
+        if (error) {
+          throw new Error(error.message || "Failed to log out.");
+        }
+
+        router.push("/");
       }
 
-      setIsSigningOut(true);
-      
-      await authClient.signOut({
-        fetchOptions: {
-          onSuccess: () => router.push("/"),
-        },
-      });
+      toast.success("Logged out successfully.");
     } 
-    finally {
+    catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Failed to log out. Please try again.",
+      );
+    } finally {
       setIsSigningOut(false);
     }
   };
@@ -84,7 +91,7 @@ const UserProfileDropdown = ({
 
       <DropdownMenuTrigger
         aria-label={`Open profile menu for ${displayName}`}
-        className="group flex w-full max-w-full items-center gap-2 rounded-full border border-antique-gold/30 bg-card/80 py-1 pr-2 pl-1 text-foreground shadow-sm outline-none transition-colors hover:border-antique-gold/60 hover:bg-secondary/70 focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:border-antique-gold/60 data-[popup-open]:bg-secondary/70 lg:w-auto"
+        className="group flex w-full max-w-full items-center gap-2 rounded-full border border-antique-gold/30 bg-card/80 py-1 pr-2 pl-1 text-foreground shadow-sm outline-none transition-colors hover:border-antique-gold/60 hover:bg-secondary/70 focus-visible:ring-2 focus-visible:ring-ring data-popup-open:border-antique-gold/60 data-popup-open:bg-secondary/70 lg:w-auto"
       >
         <ProfileAvatar user={user} size="sm" className="size-8 shrink-0" />
 
@@ -92,7 +99,7 @@ const UserProfileDropdown = ({
           {displayName}
         </span>
 
-        <ChevronDown className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[popup-open]:rotate-180" />
+        <ChevronDown className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-data-popup-open:rotate-180" />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
@@ -142,7 +149,7 @@ const UserProfileDropdown = ({
           className="gap-2.5 py-2"
         >
           <LogOut />
-          <span>{isSigningOut ? "Signing out..." : "Logout"}</span>
+          <span>{isSigningOut ? "Logging out..." : "Logout"}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

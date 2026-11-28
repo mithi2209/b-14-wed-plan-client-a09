@@ -1,14 +1,14 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
+export const metadata = createPageMetadata({
+  title: "Service Details",
+  description:
+    "View wedding service details and booking information on WedPlan.",
+  noIndex: true,
+});
 
-
-
-
-const page = () => {
-    return (
-        <div>
-            services
-        </div>
-    );
+const ServiceDetailsPage = () => {
+  return <div>services</div>;
 };
 
-export default page;
+export default ServiceDetailsPage;

@@ -6,6 +6,15 @@ import {
   FloatingDecoration,
 } from "@/features/authentication/components/signInFormUI/SignInAnimations";
 import SignInForm from "@/features/authentication/components/signInFormUI/SignInForm";
+import { createPageMetadata } from "@/lib/pageMetadata";
+
+export const metadata = createPageMetadata({
+  title: "Sign In",
+  description:
+    "Sign in to your WedPlan account to manage your wedding bookings, services, and profile.",
+  path: "/sign-in",
+  noIndex: true,
+});
 
 const SignInPage = () => {
   return (

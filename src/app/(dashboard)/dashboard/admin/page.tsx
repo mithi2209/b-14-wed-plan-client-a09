@@ -1,13 +1,15 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
-
-// Admin dashboard
+export const metadata = createPageMetadata({
+  title: "Admin Dashboard",
+  description:
+    "Manage WedPlan users, services, and transactions from the admin dashboard.",
+  path: "/dashboard/admin",
+  noIndex: true,
+});
 
 const AdminDashboardPage = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  return <div />;
 };
 
 export default AdminDashboardPage;

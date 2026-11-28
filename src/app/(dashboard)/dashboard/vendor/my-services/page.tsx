@@ -1,13 +1,14 @@
+import { createPageMetadata } from "@/lib/pageMetadata";
 
-// # Vendor's services
-
+export const metadata = createPageMetadata({
+  title: "My Services",
+  description: "Manage the wedding services you offer on WedPlan.",
+  path: "/dashboard/vendor/my-services",
+  noIndex: true,
+});
 
 const VendorServices = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  return <div />;
 };
 
 export default VendorServices;

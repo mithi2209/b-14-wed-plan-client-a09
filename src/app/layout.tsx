@@ -24,7 +24,10 @@ const montserrat = Montserrat({
 
 
 export const metadata: Metadata = {
-    title: {
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
+    : undefined,
+  title: {
     default: "WedPlan | Wedding Planning Platform",
     template: "%s | WedPlan",
   },
