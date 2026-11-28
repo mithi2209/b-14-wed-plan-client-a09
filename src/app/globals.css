@@ -305,6 +305,25 @@
   }
 }
 
+/* Keep browser autofill using the sign-in field palette in both themes */
+@layer components {
+  .auth-input:-webkit-autofill,
+  .auth-input:-webkit-autofill:hover,
+  .auth-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #382820;
+    -webkit-box-shadow: 0 0 0 1000px #fffcf7 inset;
+    caret-color: #382820;
+  }
+
+  .dark .auth-input:-webkit-autofill,
+  .dark .auth-input:-webkit-autofill:hover,
+  .dark .auth-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #faf6ef;
+    -webkit-box-shadow: 0 0 0 1000px #2b211b inset;
+    caret-color: #faf6ef;
+  }
+}
+
 
 
 /* =========================================

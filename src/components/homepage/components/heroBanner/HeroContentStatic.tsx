@@ -14,8 +14,8 @@ const  HeroContentStatic = ({ slide }: { slide: WeddingSlide }) =>{
 
   return (
     
-    <div>
-      <div className="mb-5 flex items-center gap-3 sm:mb-6">
+    <div className="text-center md:text-left">
+      <div className="mb-5 flex items-center justify-center gap-3 sm:mb-6 md:justify-start">
         <span className="h-px w-12 bg-accent" />
         <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-mocha dark:text-soft-mocha sm:text-xs">
           {slide.eyebrow}
@@ -29,11 +29,11 @@ const  HeroContentStatic = ({ slide }: { slide: WeddingSlide }) =>{
         </span>
       </h1>
 
-      <p className="mt-5 max-w-xl text-[15px] leading-7 text-mocha/90 dark:text-beige/85 sm:mt-7 sm:text-base lg:text-[17px] lg:leading-8">
+      <p className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-mocha/90 dark:text-beige/85 sm:mt-7 sm:text-base md:mx-0 lg:text-[17px] lg:leading-8">
         {slide.description}
       </p>
 
-      <div className="mt-7 flex flex-wrap items-center gap-5 sm:mt-9">
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-5 sm:mt-9 md:justify-start">
         <Link
           href="/services"
           className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-espresso px-6 py-3 text-sm font-semibold text-ivory shadow-lg transition-all duration-300 hover:-translate-y-0.5 dark:bg-antique-gold dark:text-dark-espresso"

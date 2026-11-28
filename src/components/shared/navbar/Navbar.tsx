@@ -1,17 +1,7 @@
-
-
-
 "use client";
 
 import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
-
-import NavbarLogo from "./NavbarLogo";
-import NavbarLinks from "./NavbarLinks";
-import ThemeToggle from "../ThemeToggle";
-import NavbarSearch from "./NavbarSearch";
-import SignUpButton from "../authButtons/SignUpButton";
-import SignInButton from "../authButtons/SignInButton";
 import {
   Sheet,
   SheetContent,
@@ -19,9 +9,18 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-
+import UserProfileDropdown from "@/features/authentication/userProfileDropDown/UserProfileDropdown";
+import { authClient } from "@/lib/auth-client";
+import SignInButton from "../authButtons/SignInButton";
+import SignUpButton from "../authButtons/SignUpButton";
+import ThemeToggle from "../ThemeToggle";
+import NavbarLinks from "./NavbarLinks";
+import NavbarLogo from "./NavbarLogo";
+import NavbarSearch from "./NavbarSearch";
 
 const Navbar = () => {
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
 
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -33,12 +32,9 @@ const Navbar = () => {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-
   }, []);
 
-
   return (
-
     <section
       className={` top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-xl transition-shadow duration-300 ${
         scrolled ? "shadow-lg shadow-black/10" : "shadow-md shadow-black/5"
@@ -60,11 +56,20 @@ const Navbar = () => {
         {/* Desktop actions */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
           <NavbarSearch />
+
           <div className="border-l border-border/70 pl-2">
             <ThemeToggle />
           </div>
-          <SignInButton />
-          <SignUpButton />
+
+          {!isPending &&
+            (user ? (
+              <UserProfileDropdown user={user} />
+            ) : (
+              <>
+                <SignInButton />
+                <SignUpButton />
+              </>
+            ))}
         </div>
 
         {/* Mobile actions */}
@@ -89,6 +94,7 @@ const Navbar = () => {
                 </SheetTitle>
               </SheetHeader>
 
+
               <div className="mt-6">
                 <NavbarSearch mobile />
               </div>
@@ -97,9 +103,18 @@ const Navbar = () => {
                 <NavbarLinks mobile onNavigate={() => setOpen(false)} />
               </div>
 
-              <div className="mt-auto grid grid-cols-2 gap-3 border-t border-border py-5">
-                <SignInButton onClick={() => setOpen(false)} />
-                <SignUpButton onClick={() => setOpen(false)} />
+              <div className="mt-auto border-t border-border py-5">
+
+              {!isPending &&
+                  (user ? (
+                    <UserProfileDropdown user={user} />
+                  ) : (
+                    <div className="grid grid-cols-2 gap-3">
+                      <SignInButton onClick={() => setOpen(false)} />
+                      <SignUpButton onClick={() => setOpen(false)} />
+                    </div>
+                  ))}
+
               </div>
             </SheetContent>
           </Sheet>

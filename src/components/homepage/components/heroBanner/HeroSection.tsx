@@ -132,7 +132,9 @@ const HeroSection = () => {
 
           {/* ─── RIGHT: TEXT ─── */}
           <div className="order-2 w-full">
+
             <AnimatePresence mode="wait" initial={false}>
+
               <HeroContent key={currentSlide.id} slide={currentSlide} />
             </AnimatePresence>
 

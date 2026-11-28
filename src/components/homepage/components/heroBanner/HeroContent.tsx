@@ -56,12 +56,12 @@ const HeroContent = ({ slide }: HeroContentProps) => {
       initial="show"
       animate={reduceMotion ? undefined : "show"}
       exit={reduceMotion ? undefined : "exit"}
-      className="w-full"
+      className="w-full text-center md:text-left"
     >
       {/* Eyebrow */}
       <motion.div
         variants={reduceMotion ? undefined : item}
-        className="mb-5 flex items-center gap-2.5 sm:mb-7 sm:gap-3"
+        className="mb-5 flex items-center justify-center gap-2.5 sm:mb-7 sm:gap-3 md:justify-start "
       >
         <motion.span
           initial={false}
@@ -69,7 +69,7 @@ const HeroContent = ({ slide }: HeroContentProps) => {
           transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
           className="block h-px w-8 origin-left bg-accent sm:w-12"
         />
-        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-mocha dark:text-soft-mocha sm:text-[10px] sm:tracking-[0.3em] md:text-xs">
+        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-mocha dark:text-soft-mocha sm:text-[10px] sm:tracking-[0.3em] md:text-xs ">
           {slide.eyebrow}
         </span>
       </motion.div>
@@ -88,7 +88,7 @@ const HeroContent = ({ slide }: HeroContentProps) => {
       {/* Description */}
       <motion.p
         variants={reduceMotion ? undefined : item}
-        className="mt-5 max-w-xl text-[15px] leading-7 text-mocha/90 dark:text-beige/85 sm:mt-7 sm:text-base lg:text-[17px] lg:leading-8"
+        className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-mocha/90 dark:text-beige/85 sm:mt-7 sm:text-base md:mx-0 lg:text-[17px] lg:leading-8"
       >
         {slide.description}
       </motion.p>
@@ -96,7 +96,7 @@ const HeroContent = ({ slide }: HeroContentProps) => {
       {/* CTA */}
       <motion.div
         variants={reduceMotion ? undefined : item}
-        className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-5"
+        className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-9 sm:gap-5 md:justify-start"
       >
         <Link
           href="/services"

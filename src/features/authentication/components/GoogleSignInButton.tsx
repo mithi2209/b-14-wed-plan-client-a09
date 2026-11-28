@@ -43,7 +43,7 @@ const GoogleSignInButton = () => {
       type="button"
       onClick={handleGoogleSignIn}
       disabled={loading}
-      className="flex w-full items-center justify-center gap-3 rounded-xl border border-beige bg-[#FFFCF7] px-5 py-3 text-sm font-medium text-espresso transition-all duration-300 hover:border-antique-gold hover:bg-[#F8F2E9] disabled:cursor-not-allowed disabled:opacity-60 dark:border-mocha/60 dark:bg-[#2B211B] dark:text-ivory dark:hover:border-antique-gold dark:hover:bg-espresso"
+      className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-beige bg-[#FFFCF7] px-5 text-sm font-medium text-espresso transition-all duration-300 hover:border-antique-gold hover:bg-[#F8F2E9] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-antique-gold/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#705343]/70 dark:bg-[#2B211B] dark:text-ivory dark:hover:border-antique-gold dark:hover:bg-[#3B2C22]"
     >
       {loading ? (
         <LoaderCircle size={18} className="animate-spin" />

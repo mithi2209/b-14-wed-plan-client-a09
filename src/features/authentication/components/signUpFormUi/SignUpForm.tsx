@@ -18,6 +18,7 @@ import SignUpFields from "./SignUpFields";
 import PasswordField from "./PasswordField";
 import ProfileImageField from "./ProfileImageField";
 import SignUpSubmitButton from "./SignUpSubmitButton";
+import AuthDivider from "../AuthDivider";
 import GoogleSignInButton from "../GoogleSignInButton";
 import { AnimatedItem, FormEntrance } from "./SignUpAnimations";
 import { uploadProfileImage } from "@/lib/uploadProfileImage/uploadProfileImage";
@@ -56,8 +57,8 @@ const SignUpForm = () => {
 
 
 
-  // Handle registration
-  const handleSignUp = async (e: FormEvent<HTMLFormElement>) => {
+  // Handle sign up
+  const handleSignUp = async (e:  React.FormEvent<HTMLFormElement>) => {
 
     e.preventDefault();
 
@@ -93,7 +94,7 @@ const SignUpForm = () => {
         throw new Error(error.message || "SignUp failed.");
       }
 
-      toast.success("Your WedPlan account has been created!");
+      toast.success("Your WedPlan account has been created! Please Login Now...");
 
       router.push("/sign-in");
       router.refresh();
@@ -117,7 +118,7 @@ const SignUpForm = () => {
 
     <FormEntrance>
 
-      <div className="w-full max-w-2xl">
+      <div className="w-full">
 
         <AnimatedItem direction="up">
 
@@ -171,6 +172,11 @@ const SignUpForm = () => {
           <AnimatedItem direction="up">
             <SignUpSubmitButton loading={loading} />
           </AnimatedItem>
+
+           {/* Divider */}
+           <AnimatedItem direction="up">
+             <AuthDivider />
+           </AnimatedItem>
 
            {/* Google Sign In */}
            <AnimatedItem direction="up">

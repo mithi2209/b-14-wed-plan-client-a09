@@ -14,6 +14,7 @@ export const auth = betterAuth({
 
     emailAndPassword: { 
       enabled: true, 
+      
     },
 
     user: {
@@ -34,7 +35,7 @@ export const auth = betterAuth({
       }, 
     },
 
-    
 
+   
 
 });

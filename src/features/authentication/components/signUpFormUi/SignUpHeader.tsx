@@ -1,21 +1,17 @@
-
-
-import { Sparkles } from "lucide-react";
+import { HeartHandshake } from "lucide-react";
 
 const SignUpHeader = () => {
-
   return (
-
     <div className="mb-8 text-center">
-      <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-antique-gold/40 bg-antique-gold/10 text-[#A47D56]">
-        <Sparkles size={23} strokeWidth={1.5} />
+      <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-antique-gold/40 bg-antique-gold/10 text-[#A47D56] dark:text-antique-gold">
+        <HeartHandshake size={23} strokeWidth={1.5} aria-hidden="true" />
       </div>
 
-      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#A47D56]">
+      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#A47D56] dark:text-antique-gold">
         Your journey begins here
       </p>
 
-      <h1 className="font-heading text-3xl text-espresso dark:text-ivory sm:text-4xl lg:text-5xl">
+      <h1 className="font-heading text-3xl leading-tight text-espresso dark:text-ivory sm:text-4xl">
         Create Account
       </h1>
 

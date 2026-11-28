@@ -1,23 +1,16 @@
+import type { DashboardRole, User } from "@/types/common";
 
-
-export type DashboardRole = "Customer" | "Vendor" | "Admin";
-
-export interface DashboardUser {
-  name: string;
-  email: string;
-  image?: string | null;
-  role?: DashboardRole;
-}
+export type { DashboardRole, DashboardUser, User } from "@/types/common";
 
 export interface DashboardHeaderProps {
-  title: string;
+  title?: string;
   description?: string;
-  role: DashboardRole;
-  user: DashboardUser;
+  role?: DashboardRole;
+  user?: User;
 
   profileHref?: string;
   settingsHref?: string;
   accountStatus?: string;
 
-  onSignOut?: () => void;
+  onSignOut?: () => void | Promise<void>;
 }
