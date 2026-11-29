@@ -1,12 +1,17 @@
-import { ArrowLeft } from "lucide-react";
+
+
 import Link from "next/link";
+
+import { ArrowLeft } from "lucide-react";
+
+import { createPageMetadata } from "@/lib/pageMetadata";
+
+import SignInForm from "@/features/authentication/components/signInFormUI/SignInForm";
 
 import {
   AnimatedCard,
   FloatingDecoration,
 } from "@/features/authentication/components/signInFormUI/SignInAnimations";
-import SignInForm from "@/features/authentication/components/signInFormUI/SignInForm";
-import { createPageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = createPageMetadata({
   title: "Sign In",
@@ -18,8 +23,11 @@ export const metadata = createPageMetadata({
 
 const SignInPage = () => {
   return (
+
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-ivory px-4 transition-colors duration-300 dark:bg-dark-espresso sm:px-6">
+
       {/* Background Decorations */}
+
       <FloatingDecoration className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-antique-gold/15 blur-3xl" />
       <FloatingDecoration className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#A47D56]/15 blur-3xl" />
 
@@ -47,6 +55,7 @@ const SignInPage = () => {
       <footer className="relative z-10 py-5 text-center text-xs text-[#A99585] dark:text-[#9B8675]">
         © {new Date().getFullYear()} WedPlan. Made for your forever.
       </footer>
+      
     </main>
   );
 };

@@ -1,12 +1,8 @@
-
-
 "use client";
 
 import { cn } from "cn";
-
-import type { User } from "@/types/common";
-
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import type { User } from "@/types/common";
 
 export type ProfileAvatarSize = "sm" | "md" | "lg";
 
@@ -37,10 +33,10 @@ const getInitials = (name?: string | null) => {
 
 /** Shared avatar used in the navbar dropdown trigger and profile pages. */
 const ProfileAvatar = ({
-    user,
-    size = "md",
-    className,
-  }: ProfileAvatarProps) => {
+  user,
+  size = "md",
+  className,
+}: ProfileAvatarProps) => {
   const displayName = user.name?.trim() || "WedPlan User";
 
   return (
@@ -55,7 +51,7 @@ const ProfileAvatar = ({
         src={user.image || undefined}
         alt={`${displayName}'s profile image`}
       />
-      <AvatarFallback className="bg-secondary font-semibold text-espresso">
+      <AvatarFallback className="bg-secondary font-semibold text-espresso dark:text-ivory">
         {getInitials(user.name)}
       </AvatarFallback>
     </Avatar>

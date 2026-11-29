@@ -1,15 +1,16 @@
-
-
 //  config/ ----> Application configuration
 
 //  # Navbar and dashboard navigation
-
-
 
 export type UserRole = "customer" | "vendor" | "admin";
 
 export const dashboardNavigation = {
   customer: [
+    {
+      label: "Home",
+      href: "/",
+      icon: "House",
+    },
     {
       label: "Overview",
       href: "/dashboard/customer",
@@ -33,6 +34,11 @@ export const dashboardNavigation = {
   ],
 
   vendor: [
+    {
+      label: "Home",
+      href: "/",
+      icon: "House",
+    },
     {
       label: "Overview",
       href: "/dashboard/vendor",
@@ -66,6 +72,11 @@ export const dashboardNavigation = {
   ],
 
   admin: [
+    {
+      label: "Home",
+      href: "/",
+      icon: "House",
+    },
     {
       label: "Overview",
       href: "/dashboard/admin",

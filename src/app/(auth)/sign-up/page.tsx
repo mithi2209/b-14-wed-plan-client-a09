@@ -1,5 +1,10 @@
-import { ArrowLeft } from "lucide-react";
+
+
 import Link from "next/link";
+
+import { ArrowLeft } from "lucide-react";
+
+import { createPageMetadata } from "@/lib/pageMetadata";
 
 import {
   AnimatedCard,
@@ -7,7 +12,7 @@ import {
 } from "@/features/authentication/components/signUpFormUi/SignUpAnimations";
 
 import SignUpForm from "@/features/authentication/components/signUpFormUi/SignUpForm";
-import { createPageMetadata } from "@/lib/pageMetadata";
+
 
 export const metadata = createPageMetadata({
   title: "Create Account",
@@ -18,8 +23,11 @@ export const metadata = createPageMetadata({
 });
 
 const SignUpPage = () => {
+
   return (
+
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-ivory px-4 transition-colors duration-300 dark:bg-dark-espresso sm:px-6">
+      
       {/* Animated Decorative Background */}
       <FloatingDecoration className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-antique-gold/15 blur-3xl" />
 

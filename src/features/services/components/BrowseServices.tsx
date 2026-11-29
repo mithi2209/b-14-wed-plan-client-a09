@@ -1,7 +1,8 @@
 
 
 
-const DashboardSidebar = () => {
+
+const BrowseServices = () => {
     return (
         <div>
             
@@ -9,4 +10,4 @@ const DashboardSidebar = () => {
     );
 };
 
-export default DashboardSidebar;
+export default BrowseServices;

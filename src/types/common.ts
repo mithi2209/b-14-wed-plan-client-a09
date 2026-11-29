@@ -26,4 +26,8 @@ export interface UserProfileDropdownProps {
   profileHref?: string;
   settingsHref?: string;
   onSignOut?: () => void | Promise<void>;
+  /** Hide the name on small screens (useful in compact header bars). */
+  compact?: boolean;
+  /** Hide the trigger avatar (used by the dashboard header). */
+  showAvatar?: boolean;
 }

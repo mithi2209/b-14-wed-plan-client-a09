@@ -1,7 +1,9 @@
+
 "use client";
 
 import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
+
 import {
   Sheet,
   SheetContent,
@@ -9,16 +11,21 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import UserProfileDropdown from "@/features/authentication/userProfileDropDown/UserProfileDropdown";
-import { authClient } from "@/lib/auth-client";
-import SignInButton from "../authButtons/SignInButton";
-import SignUpButton from "../authButtons/SignUpButton";
-import ThemeToggle from "../ThemeToggle";
-import NavbarLinks from "./NavbarLinks";
 import NavbarLogo from "./NavbarLogo";
+import NavbarLinks from "./NavbarLinks";
+
+import ThemeToggle from "../ThemeToggle";
 import NavbarSearch from "./NavbarSearch";
 
+import { authClient } from "@/lib/auth-client";
+
+import SignInButton from "../authButtons/SignInButton";
+import SignUpButton from "../authButtons/SignUpButton";
+
+import UserProfileDropdown from "@/features/authentication/userProfileDropDown/UserProfileDropdown";
+
 const Navbar = () => {
+
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
 

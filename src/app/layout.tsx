@@ -1,10 +1,14 @@
 
 
 import "./globals.css";
+
 import { Toaster } from 'sonner';
+
 import type { Metadata } from "next";
+
 import Providers from "@/components/providers/Providers";
 import { Montserrat ,Courgette } from "next/font/google";
+
 
 
 const courgette = Courgette({
@@ -13,6 +17,7 @@ const courgette = Courgette({
   variable: "--font-courgette",
   display: "swap",
 });
+
 
 const montserrat = Montserrat({
 
@@ -24,9 +29,9 @@ const montserrat = Montserrat({
 
 
 export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_SITE_URL
-    ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
-    : undefined,
+  // metadataBase: process.env.NEXT_PUBLIC_SITE_URL
+  //   ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
+  //   : undefined,
   title: {
     default: "WedPlan | Wedding Planning Platform",
     template: "%s | WedPlan",

@@ -18,8 +18,10 @@ import SignInSubmitButton from "./SignInSubmitButton";
 import GoogleSignInButton from "../GoogleSignInButton";
 import { AnimatedItem, FormEntrance } from "./SignInAnimations";
 
+
 const SignInForm = () => {
-  
+
+
   const router = useRouter();
 
   const [email, setEmail] = useState("");
@@ -29,6 +31,7 @@ const SignInForm = () => {
 
   const handleSignIn = async (e:  React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
 
     if (!email.trim() || !password) {
       toast.error("Please enter your email and password.");
@@ -48,7 +51,7 @@ const SignInForm = () => {
         throw new Error(error.message || "Sign in failed.");
       }
 
-      toast.success("Welcome back to WedPlan!");
+      toast.success(" Welcome back to WedPlan ! ");
 
       router.push("/dashboard");
       router.refresh();
