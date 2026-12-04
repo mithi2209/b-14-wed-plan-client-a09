@@ -1,3 +1,4 @@
+
 import ThemeToggle from "@/components/shared/ThemeToggle";
 
 const SidebarAppearance = () => (

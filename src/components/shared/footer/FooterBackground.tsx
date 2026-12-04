@@ -1,14 +1,17 @@
+
+
 import Image from "next/image";
 
 const FooterBackground = () => {
   return (
+
     <div
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none"
       aria-hidden="true"
     >
       {/* Light Mode Wedding Backdrop */}
       <Image
-        src="/images/footer-bg-4.jpg"
+        src="/images/footer/footer-bg-4.jpg"
         alt=""
         fill
         sizes="100vw"
@@ -18,7 +21,7 @@ const FooterBackground = () => {
 
       {/* Dark Mode Wedding Backdrop */}
       <Image
-        src="/images/footer-bg-3.jpg"
+        src="/images/footer/banner-bg-dark-2.png"
         alt=""
         fill
         sizes="100vw"

@@ -7,8 +7,8 @@ import {
   type UserRole,
 } from "@/config/dashboardNavigation";
 
+import { isLinkActive } from "../lib/sidebarNavUtils";
 import SidebarNavItem from "./SidebarNavItem";
-import { isLinkActive } from "./sidebarNavUtils";
 
 interface SidebarNavProps {
   role: UserRole;

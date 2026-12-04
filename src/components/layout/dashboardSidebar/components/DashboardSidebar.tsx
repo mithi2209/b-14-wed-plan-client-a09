@@ -1,9 +1,12 @@
+
+
 "use client";
 
-import type { UserRole } from "@/config/dashboardNavigation";
 import { cn } from "@/lib/utils";
 
 import SidebarContent from "./SidebarContent";
+
+import type { UserRole } from "@/config/dashboardNavigation";
 
 interface DashboardSidebarProps {
   role: UserRole;

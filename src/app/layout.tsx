@@ -6,23 +6,24 @@ import { Toaster } from 'sonner';
 
 import type { Metadata } from "next";
 
+import localFont from "next/font/local";
 import Providers from "@/components/providers/Providers";
-import { Montserrat ,Courgette } from "next/font/google";
 
 
 
-const courgette = Courgette({
-  subsets: ["latin"],
+const courgette = localFont({
+  src: "./fonts/Courgette-Regular.woff2",
   weight: "400",
+  style: "normal",
   variable: "--font-courgette",
   display: "swap",
 });
 
 
-const montserrat = Montserrat({
-
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700" , "800" , "900"],
+const montserrat = localFont({
+  src: "./fonts/Montserrat-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-montserrat",
   display: "swap",
 });

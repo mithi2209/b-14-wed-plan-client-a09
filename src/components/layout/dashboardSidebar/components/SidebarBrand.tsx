@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 import type { UserRole } from "@/config/dashboardNavigation";
@@ -7,7 +8,9 @@ interface SidebarBrandProps {
 }
 
 const SidebarBrand = ({ role }: SidebarBrandProps) => (
+  
   <div className="flex items-center border-b border-sidebar-border/80 px-5 py-5">
+
     <Link
       href={`/dashboard/${role}`}
       aria-label="WedPlan dashboard home"

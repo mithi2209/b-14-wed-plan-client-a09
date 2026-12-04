@@ -20,7 +20,7 @@ const DashboardHeader = ({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-ivory/90 backdrop-blur-2xl dark:bg-dark-espresso/90">
-      <div className="relative isolate mx-auto w-full max-w-[1800px] overflow-hidden border border-antique-gold/25 bg-card px-3 py-3 sm:px-5 sm:py-6 lg:px-6 lg:py-7 dark:border-antique-gold/20">
+      <div className="relative isolate mx-auto w-full max-w-[1800px] overflow-hidden border border-antique-gold/25 bg-card px-3 py-3 sm:px-5 sm:py-5 lg:px-6 lg:py-6 dark:border-antique-gold/20">
         <span
           aria-hidden="true"
           className="absolute inset-y-0 left-0 w-1 bg-antique-gold"
@@ -30,11 +30,11 @@ const DashboardHeader = ({
           className="absolute inset-x-3 top-0 h-px bg-linear-to-r from-transparent via-antique-gold/60 to-transparent sm:inset-x-6"
         />
 
-        <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5 xl:gap-8">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-4 xl:gap-5">
+        <div className="relative flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5 xl:gap-8">
+          <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center sm:gap-4 xl:gap-5">
             <span
               aria-hidden="true"
-              className="relative grid size-9 shrink-0 place-items-center rounded-xl border border-antique-gold/35 bg-linear-to-br from-antique-gold/25 via-secondary/60 to-transparent shadow-[0_10px_24px_-14px_rgba(56,40,32,0.65)] sm:size-10 md:size-11 md:rounded-2xl dark:border-antique-gold/25 dark:from-antique-gold/20 dark:via-secondary/40"
+              className="relative mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border border-antique-gold/35 bg-linear-to-br from-antique-gold/25 via-secondary/60 to-transparent shadow-[0_10px_24px_-14px_rgba(56,40,32,0.65)] sm:mt-0 sm:size-10 md:size-11 md:rounded-2xl dark:border-antique-gold/25 dark:from-antique-gold/20 dark:via-secondary/40"
             >
               <span className="absolute inset-1 rounded-lg border border-dashed border-antique-gold/45 sm:inset-1.5 sm:rounded-xl" />
               <HeartHandshake
@@ -67,18 +67,18 @@ const DashboardHeader = ({
                 </span>
               </nav>
 
-              <h1 className="mt-2 mb-2.5 truncate font-heading text-[clamp(1.35rem,5vw,2.1rem)] leading-[1.15] tracking-tight text-foreground sm:text-[clamp(1.6rem,3vw,2.3rem)] lg:mt-1.5">
+              <h1 className="mt-1.5 truncate font-heading text-[clamp(1.25rem,5.5vw,2rem)] leading-[1.2] tracking-tight text-foreground sm:mt-2 sm:text-[clamp(1.6rem,3vw,2.3rem)]">
                 {resolvedTitle}
               </h1>
 
-              <p className="mt-0.5 max-w-2xl truncate text-[11px] text-muted-foreground sm:mt-1 sm:text-xs">
+              <p className="mt-1 max-w-2xl line-clamp-2 text-[11px] leading-relaxed text-muted-foreground sm:mt-1 sm:line-clamp-1 sm:text-xs">
                 {resolvedDescription}
               </p>
-            </div>
-          </div>
 
-          <div className="flex w-full min-w-0 shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-end xl:gap-4">
-            <DashboardInfoRow accountStatus={accountStatus} />
+              <div className="mt-2 sm:hidden">
+                <DashboardInfoRow accountStatus={accountStatus} />
+              </div>
+            </div>
 
             {onMenuClick && (
               <Button
@@ -87,11 +87,15 @@ const DashboardHeader = ({
                 size="icon"
                 onClick={onMenuClick}
                 aria-label="Open dashboard navigation"
-                className="size-9 shrink-0 rounded-xl border border-antique-gold/30 bg-card/70 text-mocha shadow-sm transition-all hover:-translate-y-px hover:border-antique-gold/60 hover:bg-antique-gold/10 hover:text-mocha dark:border-antique-gold/25 dark:bg-card/60 dark:text-antique-gold dark:hover:bg-antique-gold/15 lg:hidden"
+                className="size-9 shrink-0 self-start rounded-xl border border-antique-gold/30 bg-card/70 text-mocha shadow-sm transition-all hover:-translate-y-px hover:border-antique-gold/60 hover:bg-antique-gold/10 hover:text-mocha sm:self-center dark:border-antique-gold/25 dark:bg-card/60 dark:text-antique-gold dark:hover:bg-antique-gold/15 lg:hidden"
               >
                 <Menu className="size-4.5" />
               </Button>
             )}
+          </div>
+
+          <div className="hidden w-full min-w-0 shrink-0 items-center justify-end gap-3 sm:flex sm:w-auto xl:gap-4">
+            <DashboardInfoRow accountStatus={accountStatus} />
           </div>
         </div>
       </div>

@@ -1,13 +1,17 @@
 
 
 
-//  export interface Service {
-//   _id: string;
-//   title: string;
-//   description: string;
-//   category: string;
-//   price: number;
-//   location: string;
-//   image: string;
-//   vendorId: string;
-// }
+export interface Service {
+  _id: string;
+  serviceName: string;
+  category: string;
+  image: string;
+  price: number;
+  priceType: string;
+  location: string;
+  description: string;
+  vendorId: string;
+  status: string;
+  isActive: boolean;
+  createdAt?: string;
+}

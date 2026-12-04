@@ -1,12 +1,16 @@
-import FooterBackground from "./FooterBackground";
-import FooterBottom from "./FooterBottom";
+
+
 import FooterBrand from "./FooterBrand";
+import FooterBottom from "./FooterBottom";
+import FooterBackground from "./FooterBackground";
 import FooterNavColumns from "./FooterNavColumns";
 import FooterNewsletter from "./FooterNewsletter";
 
 const Footer = () => {
   return (
+
     <footer className="relative isolate overflow-hidden border-t border-border/70 bg-ivory text-foreground transition-colors duration-300 dark:border-border/40 dark:bg-[#1a130e]">
+      
       <FooterBackground />
 
       {/* Newsletter CTA */}

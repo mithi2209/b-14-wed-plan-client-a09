@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
-    "clean": "node -e \"require('node:fs').rmSync('.next', { recursive: true, force: true })\""
+    "clean": "node -e \"require('node:fs').rmSync('.next', { recursive: true, force: true })\"",
+    "fix:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/fix-windows-dev.ps1"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

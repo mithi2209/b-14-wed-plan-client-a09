@@ -2,8 +2,8 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-import { getSidebarIcon } from "./sidebarIcons";
-import type { SidebarNavigationItem } from "./sidebarNavUtils";
+import { getSidebarIcon } from "../lib/sidebarIcons";
+import type { SidebarNavigationItem } from "../lib/sidebarNavUtils";
 
 interface SidebarNavItemProps {
   item: SidebarNavigationItem;

@@ -20,8 +20,8 @@ const DashboardInfoRow = ({ accountStatus }: DashboardInfoRowProps) => {
   }, []);
 
   return (
-    <div className="flex min-w-0 items-center gap-3 text-[11px] font-medium text-muted-foreground">
-      <span className="hidden shrink-0 items-center gap-1.5 lg:inline-flex">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-muted-foreground sm:flex-nowrap">
+      <span className="inline-flex shrink-0 items-center gap-1.5">
         <CalendarDays
           aria-hidden="true"
           className="size-3.5 shrink-0 text-antique-gold"
@@ -36,7 +36,7 @@ const DashboardInfoRow = ({ accountStatus }: DashboardInfoRowProps) => {
 
       <span
         aria-hidden="true"
-        className="hidden h-4 w-px bg-antique-gold/30 lg:block"
+        className="hidden h-4 w-px bg-antique-gold/30 sm:block"
       />
 
       <span className="inline-flex min-w-0 items-center gap-1.5 text-mocha dark:text-antique-gold">
@@ -44,7 +44,7 @@ const DashboardInfoRow = ({ accountStatus }: DashboardInfoRowProps) => {
           aria-hidden="true"
           className="size-3.5 shrink-0 text-antique-gold"
         />
-        <span className="max-w-28 truncate sm:max-w-36">{accountStatus}</span>
+        <span className="truncate sm:max-w-36">{accountStatus}</span>
       </span>
     </div>
   );

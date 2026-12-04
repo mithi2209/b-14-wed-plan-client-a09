@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -29,7 +30,9 @@ const DashboardMobileNav = ({
   side = "right",
   showUserMenu = false,
 }: DashboardMobileNavProps) => (
+
   <Sheet open={open} onOpenChange={onOpenChange}>
+    
     <SheetContent
       side={side}
       className="w-72 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground sm:w-80"
