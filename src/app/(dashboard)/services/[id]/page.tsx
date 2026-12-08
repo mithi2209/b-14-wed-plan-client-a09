@@ -8,7 +8,7 @@ export const metadata = createPageMetadata({
 });
 
 const ServiceDetailsPage = () => {
-  return <div>services</div>;
+  return <div>services DETAILS</div>;
 };
 
 export default ServiceDetailsPage;

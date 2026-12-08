@@ -1,9 +1,6 @@
+    
 
-
-
-
-
-const ServiceSearch = () => {
+const ServiceForm = () => {
     return (
         <div>
             
@@ -11,4 +8,4 @@ const ServiceSearch = () => {
     );
 };
 
-export default ServiceSearch;
+export default ServiceForm;

@@ -1,7 +1,7 @@
 
 
 
-import BrowseServices from "@/features/services/components/BrowseServices";
+import BrowseServices from "@/features/services/components/browse/BrowseServices";
 import { createPageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = createPageMetadata({
