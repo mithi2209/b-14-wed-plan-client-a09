@@ -1,3 +1,5 @@
+
+
 import type { LucideIcon } from "lucide-react";
 
 export interface IService {
@@ -19,35 +21,30 @@ export interface IService {
   } | null;
 }
 
+
+// Service card
 export interface ServiceCardProps {
   service: IService;
 }
 
+
+// Search
 export type ServiceSearchProps = {
   search: string;
   setSearch: (value: string) => void;
 };
 
-export type FilterSelectProps = {
-  id: string;
-  name: string;
-  label: string;
-  placeholder: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: readonly string[];
-  icon: LucideIcon;
-};
-
+// Filters
 export type ServiceFiltersProps = {
   category: string;
   setCategory: (value: string) => void;
   location: string;
   setLocation: (value: string) => void;
-  categories?: readonly string[];
-  locations?: readonly string[];
+  categories: string[];
+  locations: string[];
 };
 
+// Empty state
 export type ServicesEmptyStateProps = {
   eyebrow?: string;
   title?: string;
@@ -57,16 +54,21 @@ export type ServicesEmptyStateProps = {
   retryLabel?: string;
 };
 
+// Loading skeleton
 export type ServicesGridSkeletonProps = {
   count?: number;
 };
 
+
+// Active filter
 export type ActiveServiceFilter = {
   key: "search" | "category" | "location";
   label: string;
   clear: () => void;
 };
 
+
+// Search and filter hook
 export type UseServiceFiltersResult = {
   search: string;
   setSearch: (value: string) => void;
@@ -81,6 +83,7 @@ export type UseServiceFiltersResult = {
   clearFilters: () => void;
 };
 
+// Services fetching hook
 export type UseServicesResult = {
   services: IService[];
   loading: boolean;
@@ -88,6 +91,7 @@ export type UseServicesResult = {
   refetch: () => Promise<void>;
 };
 
+// Toolbar
 export type ServicesToolbarProps = {
   search: string;
   setSearch: (value: string) => void;
@@ -95,13 +99,7 @@ export type ServicesToolbarProps = {
   setCategory: (value: string) => void;
   location: string;
   setLocation: (value: string) => void;
-  categories: readonly string[];
-  locations: readonly string[];
+  categories: string[];
+  locations: string[];
 };
 
-export type ServicesResultsProps = {
-  totalCount: number;
-  filteredServices: IService[];
-  activeFilters: ActiveServiceFilter[];
-  onClearFilters: () => void;
-};

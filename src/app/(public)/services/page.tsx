@@ -1,8 +1,12 @@
 
 
+import { Suspense } from "react";
+
+import Loading from "@/app/loading";
+
+import { createPageMetadata } from "@/lib/pageMetadata";
 
 import BrowseServices from "@/features/services/components/browse/BrowseServices";
-import { createPageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = createPageMetadata({
 
@@ -19,9 +23,9 @@ export const metadata = createPageMetadata({
 const BrowseAllServices = () => {
 
   return (
-  <div>
-    <BrowseServices/>
-  </div>
+    <Suspense fallback={<Loading />}>
+      <BrowseServices />
+    </Suspense>
 
   );
 };

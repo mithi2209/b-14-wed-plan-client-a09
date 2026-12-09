@@ -11,7 +11,7 @@ const FooterBackground = () => {
     >
       {/* Light Mode Wedding Backdrop */}
       <Image
-        src="/images/footer/footer-bg-4.jpg"
+        src="/images/footer/footer-bg-3.jpg"
         alt=""
         fill
         sizes="100vw"
