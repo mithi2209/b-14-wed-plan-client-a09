@@ -7,6 +7,7 @@ export interface IService {
   serviceName: string;
   category: string;
   image: string;
+  images?: string[]; // Multiple service images
   price: number;
   priceType: string;
   location: string;
@@ -18,7 +19,7 @@ export interface IService {
   vendor: {
     name: string;
     image?: string;
-  } | null;
+  } | null; 
 }
 
 

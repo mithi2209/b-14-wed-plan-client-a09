@@ -12,13 +12,19 @@ export async function POST(request: Request) {
 
     const image = formData.get("image");
 
-    if (!(image instanceof File)) {
+
+    // Check whether an image was selected
+    if (!(image instanceof File) || image.size === 0) {
+
       return NextResponse.json(
         { message: "Please select an image." },
+
         { status: 400 }
       );
     }
 
+    
+    // Allow only image files
     if (!image.type.startsWith("image/")) {
       return NextResponse.json(
         { message: "Only image files are allowed." },
@@ -34,6 +40,7 @@ export async function POST(request: Request) {
       );
     }
 
+    // Get ImgBB API key
     const apiKey = process.env.IMAGEBB_API_KEY;
 
     if (!apiKey) {
@@ -43,9 +50,14 @@ export async function POST(request: Request) {
       );
     }
 
+    
+    // Prepare image for ImgBB
     const uploadData = new FormData();
     uploadData.append("image", image);
 
+
+
+    // Upload image to ImgBB
     const response = await fetch(
       `https://api.imgbb.com/1/upload?key=${apiKey}`,
       {
@@ -56,17 +68,24 @@ export async function POST(request: Request) {
 
     const result = await response.json();
 
-    if (!response.ok || !result.success) {
+    // Check ImgBB response
+     // Check ImgBB response
+    if (!response.ok || !result.success || !result.data?.url) {
+      console.error("ImgBB upload failed:", result);
+
       return NextResponse.json(
-        { message: "Image upload failed." },
+        { message: "Image upload failed. Please try again." },
         { status: 500 }
       );
     }
 
+    // Return uploaded image URL
     return NextResponse.json({
+      success: true,
       message: "Image uploaded successfully.",
       imageUrl: result.data.url,
     });
+
   } 
   catch (error) {
     console.error("Image upload error:", error);

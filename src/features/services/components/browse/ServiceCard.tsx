@@ -15,11 +15,8 @@ interface ServiceCardProps {
 }
 
 const ServiceCard = ({ service }: ServiceCardProps) => {
-  const reduceMotion = useReducedMotion();
 
-  // const price = new Intl.NumberFormat("en-BD", {
-  //   maximumFractionDigits: 0,
-  // }).format(service.price);
+  const reduceMotion = useReducedMotion();
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat("en-BD").format(price);

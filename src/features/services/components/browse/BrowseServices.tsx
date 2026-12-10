@@ -131,7 +131,7 @@ const BrowseServices = () => {
 
             {/* Filtered Service Cards */}
             {filteredServices.length > 0 ? (
-              <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-10">
+              <div className="grid grid-cols-1 justify-center items-center gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-10">
                 {filteredServices.map((service) => (
                   <ServiceCard key={service._id} service={service} />
                 ))}

@@ -4,12 +4,11 @@
 import { useEffect, useState } from "react";
 
 import { getServices } from "@/lib/actions/service-actions";
-import type {
-  IService,
-  UseServicesResult,
-} from "../serviceTypes/serviceTypes";
+import type {IService,UseServicesResult,} from "../serviceTypes/serviceTypes";
+
 
 const useServices = (): UseServicesResult => {
+
   const [services, setServices] = useState<IService[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -21,10 +20,12 @@ const useServices = (): UseServicesResult => {
 
       const data = await getServices();
       setServices(data);
-    } catch (error) {
+    } 
+    catch (error) {
       console.error(error);
       setError("Failed to load services. Please try again.");
-    } finally {
+    } 
+    finally {
       setLoading(false);
     }
   };

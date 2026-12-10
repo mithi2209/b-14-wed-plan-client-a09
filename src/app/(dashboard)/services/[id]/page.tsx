@@ -1,4 +1,11 @@
+
+
+
 import { createPageMetadata } from "@/lib/pageMetadata";
+
+
+import ServiceDetails from "@/features/services/components/details/ServiceDetails";
+
 
 export const metadata = createPageMetadata({
   title: "Service Details",
@@ -7,8 +14,13 @@ export const metadata = createPageMetadata({
   noIndex: true,
 });
 
+
 const ServiceDetailsPage = () => {
-  return <div>services DETAILS</div>;
+    return (
+        <div>
+            <ServiceDetails/>
+        </div>
+    );
 };
 
 export default ServiceDetailsPage;

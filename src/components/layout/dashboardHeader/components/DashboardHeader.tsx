@@ -1,26 +1,30 @@
-"use client";
 
-import { ChevronRight, HeartHandshake, Menu } from "lucide-react";
+"use client";
 
 import { Button } from "@/components/ui/button";
 
-import { useDashboardHeader } from "../hooks/useDashboardHeader";
-import type { DashboardHeaderProps } from "../types/dashboardHeaderTypes";
 import DashboardInfoRow from "./DashboardInfoRow";
+import { useDashboardHeader } from "../hooks/useDashboardHeader";
+
+import { ChevronRight, HeartHandshake, Menu } from "lucide-react";
+import type { DashboardHeaderProps } from "../types/dashboardHeaderTypes";
+
 
 const DashboardHeader = ({
-  title,
-  description,
-  role,
-  accountStatus = "Account active",
-  onMenuClick,
-}: DashboardHeaderProps) => {
+    title,
+    description,
+    role,
+    accountStatus = "Account active",
+    onMenuClick,
+  }: DashboardHeaderProps) => {
+
   const { resolvedRole, resolvedTitle, resolvedDescription } =
     useDashboardHeader({ title, description, role });
 
   return (
     <header className="sticky top-0 z-40 w-full bg-ivory/90 backdrop-blur-2xl dark:bg-dark-espresso/90">
-      <div className="relative isolate mx-auto w-full max-w-[1800px] overflow-hidden border border-antique-gold/25 bg-card px-3 py-3 sm:px-5 sm:py-5 lg:px-6 lg:py-6 dark:border-antique-gold/20">
+
+      <div className="relative isolate mx-auto w-full  overflow-hidden border border-antique-gold/25 bg-card px-3 py-3 sm:px-5 sm:py-5 lg:px-6 lg:py-6 dark:border-antique-gold/20">
         <span
           aria-hidden="true"
           className="absolute inset-y-0 left-0 w-1 bg-antique-gold"

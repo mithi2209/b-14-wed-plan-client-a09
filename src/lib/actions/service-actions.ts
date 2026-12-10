@@ -35,3 +35,30 @@ export const getServices = async ():Promise<IService[]> => {
   }
 
 }
+
+
+
+// service details by id
+
+export const getServiceById = async (
+    id: string,
+  ): Promise<IService> => {
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/services/${id}`, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch service details");
+    }
+
+    const data = await response.json();
+
+    return data.service;
+  } 
+  catch (error) {
+    console.error("Error fetching service details:", error);
+    throw error;
+  }
+};

@@ -1,13 +1,20 @@
+
+
 export const SERVICE_CATEGORIES = [
-  "Venue",
   "Photography",
+  "Videography",
+  "Wedding Venue",
   "Catering",
-  "Decoration",
-  "Music & DJ",
-  "Makeup",
+  "Wedding Decoration",
+  "Makeup & Beauty",
   "Bridal Wear",
+  "Entertainment",
+  "Wedding Planning",
+  "Transportation",
   "Other",
 ] as const;
+
+
 
 export const SERVICE_LOCATIONS = [
   "Dhaka",

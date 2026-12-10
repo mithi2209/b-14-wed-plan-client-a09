@@ -22,3 +22,22 @@ export async function uploadProfileImage (
 
     return result.imageUrl;
 }
+
+
+
+// reusable multiple-image function
+
+export async function uploadServiceImages(
+    imageFiles: File[]
+  ): Promise<string[]> {
+    
+  if (imageFiles.length === 0) {
+    return [];
+  }
+
+  const uploadedImages = await Promise.all(
+    imageFiles.map((imageFile) => uploadProfileImage(imageFile))
+  );
+
+  return uploadedImages;
+}
