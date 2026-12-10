@@ -25,17 +25,18 @@ export function useSignOut({ onSignOut, onSuccess }: UseSignOutOptions = {}) {
 
       if (onSignOut) {
         await onSignOut();
-      } else {
+      } 
+      else {
         const { error } = await authClient.signOut();
 
         if (error) {
           throw new Error(error.message || "Failed to log out.");
         }
 
-        router.push("/");
       }
-
+      
       toast.info("Logged out successfully.");
+      router.push("/");
       onSuccess?.();
     } 
     catch (error) {

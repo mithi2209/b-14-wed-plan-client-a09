@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { uploadProfileImage } from "@/lib/uploadProfileImage/uploadProfileImage";
+
 import type { User } from "@/types/common";
 
 import ProfileAvatar from "./ProfileAvatar";

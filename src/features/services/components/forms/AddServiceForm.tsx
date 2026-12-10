@@ -8,6 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 import ServiceImageUpload from "./ServiceImageUpload";
 import useServiceImage from "@/features/services/hooks/useServiceImage";
 import ServiceDetailsFields from "./ServiceDetailsFields";
+import getClientJwtToken from "@/lib/jwtTokens/clientJwt-token";
 
 const AddServiceForm = () => {
   const {
@@ -31,6 +32,18 @@ const AddServiceForm = () => {
     // Next step: upload image to ImgBB and create service.
   };
 
+
+  const testJwt = async () => {
+  try {
+    console.log("Testing JWT...");
+
+    const token = await getClientJwtToken();
+
+    console.log("Generated JWT:", token);
+  } catch (error) {
+    console.error("JWT test failed:", error);
+  }
+};
 
   return (
 
@@ -84,6 +97,14 @@ const AddServiceForm = () => {
             {loading ? "Creating..." : "Create Service"}
             <ArrowUpRight size={17} />
           </button>
+
+          <button
+  type="button"
+  onClick={testJwt}
+  className="rounded-lg bg-blue-600 px-5 py-3 text-white"
+>
+  Test JWT
+</button>
         </div>
       </div>
     </form>
