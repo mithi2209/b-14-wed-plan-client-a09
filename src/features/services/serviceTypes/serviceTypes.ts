@@ -7,9 +7,10 @@ export interface IService {
   serviceName: string;
   category: string;
   image: string;
+  imageUrl?: string;
   images?: string[]; // Multiple service images
   price: number;
-  priceType: string;
+  priceType?: string;
   location: string;
   description: string;
   status: string;

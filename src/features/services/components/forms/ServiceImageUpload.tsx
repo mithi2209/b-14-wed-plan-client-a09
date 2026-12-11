@@ -97,7 +97,6 @@ const ServiceImageUpload = ({
           type="file"
           accept="image/png,image/jpeg,image/webp"
           onChange={handleImageChange}
-          required
           className="hidden"
         />
       </div>
@@ -117,7 +116,7 @@ const ServiceImageUpload = ({
       </div>
 
       {/* Optional Image URL */}
-      <div>
+      {/* <div>
         <div className="mb-2 flex items-center justify-between gap-2">
           <label
             htmlFor="imageUrl"
@@ -142,7 +141,7 @@ const ServiceImageUpload = ({
         <p className="mt-2 text-[11px] leading-5 text-[#9A8674] dark:text-[#BCA58E]">
           Optional external image URL. Uploading an image file is still required.
         </p>
-      </div>
+      </div> */}
     </div>
   );
 };

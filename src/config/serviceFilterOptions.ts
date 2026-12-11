@@ -2,6 +2,7 @@
 
 export const SERVICE_CATEGORIES = [
   "Photography",
+  "Wedding Fashion",
   "Videography",
   "Wedding Venue",
   "Catering",

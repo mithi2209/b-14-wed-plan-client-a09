@@ -8,42 +8,97 @@ import { ArrowUpRight } from "lucide-react";
 import ServiceImageUpload from "./ServiceImageUpload";
 import useServiceImage from "@/features/services/hooks/useServiceImage";
 import ServiceDetailsFields from "./ServiceDetailsFields";
-import getClientJwtToken from "@/lib/jwtTokens/clientJwt-token";
+
+import { createService } from "@/lib/actions/vendor-actions";
+
+import { uploadProfileImage } from "@/lib/uploadImage/uploadImage";
+
+import { useRouter } from "next/navigation";
 
 const AddServiceForm = () => {
-  const {
-    imageFile,
-    previewUrl,
-    imageInputRef,
+
+  const { imageFile,previewUrl ,imageInputRef,
     handleImageChange,
     removeImage,
   } = useServiceImage();
 
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const router = useRouter();
 
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    // Step 1: Check whether an image is selected
     if (!imageFile) {
       toast.error("Please upload a service image.");
       return;
     }
 
-    // Next step: upload image to ImgBB and create service.
+    // Keep the form reference for resetting after async operations
+    const form = e.currentTarget;
+
+    try {
+
+      setLoading(true);
+
+      // Step 2: Get the form data
+      const formData = new FormData(form);
+
+      const serviceData = {
+        serviceName: (formData.get("serviceName") as string).trim(),
+        
+        category: formData.get("category") as string,
+
+        price: Number(formData.get("price")),
+
+        location: (formData.get("location") as string).trim(),
+
+        description: (formData.get("description") as string).trim(),
+      };
+
+      // Step 3: Upload the image to ImgBB
+      const imageUrl = await uploadProfileImage(imageFile);
+
+      // Step 4: Add the uploaded image to the images array
+      const newService = {
+        ...serviceData,
+        images: [imageUrl],
+      };
+
+      // Step 5: Send the service data to Express
+      const result = await createService(newService);
+
+      console.log("dataa" ,result)
+
+      // Step 6: Show success message
+      toast.success(result.message || "Service created successfully!");
+
+      // Step 7: Reset the form
+      form.reset();
+
+      removeImage();
+     
+
+    } 
+    catch (error) {
+      console.error("Add service error:", error);
+
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Failed to create service."
+      );
+
+    } 
+    finally {
+      setLoading(false);
+    }
+
+    
   };
 
 
-  const testJwt = async () => {
-  try {
-    console.log("Testing JWT...");
-
-    const token = await getClientJwtToken();
-
-    console.log("Generated JWT:", token);
-  } catch (error) {
-    console.error("JWT test failed:", error);
-  }
-};
 
   return (
 
@@ -97,14 +152,6 @@ const AddServiceForm = () => {
             {loading ? "Creating..." : "Create Service"}
             <ArrowUpRight size={17} />
           </button>
-
-          <button
-  type="button"
-  onClick={testJwt}
-  className="rounded-lg bg-blue-600 px-5 py-3 text-white"
->
-  Test JWT
-</button>
         </div>
       </div>
     </form>
