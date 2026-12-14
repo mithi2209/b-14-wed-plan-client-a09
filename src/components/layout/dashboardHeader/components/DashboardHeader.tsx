@@ -91,7 +91,7 @@ const DashboardHeader = ({
                 size="icon"
                 onClick={onMenuClick}
                 aria-label="Open dashboard navigation"
-                className="size-9 shrink-0 self-start rounded-xl border border-antique-gold/30 bg-card/70 text-mocha shadow-sm transition-all hover:-translate-y-px hover:border-antique-gold/60 hover:bg-antique-gold/10 hover:text-mocha sm:self-center dark:border-antique-gold/25 dark:bg-card/60 dark:text-antique-gold dark:hover:bg-antique-gold/15 lg:hidden"
+                className="size-9 shrink-0 self-start rounded-xl border border-antique-gold/30 bg-card/70 text-mocha shadow-sm transition-all hover:-translate-y-px hover:border-antique-gold/60 hover:bg-antique-gold/10 hover:text-mocha dark:border-antique-gold/25 dark:bg-card/60 dark:text-antique-gold dark:hover:bg-antique-gold/15 sm:hidden"
               >
                 <Menu className="size-4.5" />
               </Button>
@@ -100,6 +100,18 @@ const DashboardHeader = ({
 
           <div className="hidden w-full min-w-0 shrink-0 items-center justify-end gap-3 sm:flex sm:w-auto xl:gap-4">
             <DashboardInfoRow accountStatus={accountStatus} />
+            {onMenuClick && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={onMenuClick}
+                aria-label="Open dashboard navigation"
+                className="size-9 shrink-0 rounded-xl border border-antique-gold/30 bg-card/70 text-mocha shadow-sm transition-all hover:-translate-y-px hover:border-antique-gold/60 hover:bg-antique-gold/10 hover:text-mocha dark:border-antique-gold/25 dark:bg-card/60 dark:text-antique-gold dark:hover:bg-antique-gold/15 lg:hidden"
+              >
+                <Menu className="size-4.5" />
+              </Button>
+            )}
           </div>
         </div>
       </div>

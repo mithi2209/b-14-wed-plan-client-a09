@@ -2,7 +2,8 @@
 
 import type { LucideIcon } from "lucide-react";
 
-export interface IService {
+
+export interface IBrowseService {
   _id: string;
   serviceName: string;
   category: string;
@@ -16,8 +17,8 @@ export interface IService {
   status: string;
   isActive: boolean;
   createdAt?: string;
-  vendorId: string;
-  vendor: {
+  vendorId?: string;
+  vendor?: {
     name: string;
     image?: string;
   } | null; 
@@ -26,7 +27,7 @@ export interface IService {
 
 // Service card
 export interface ServiceCardProps {
-  service: IService;
+  service: IBrowseService;
 }
 
 
@@ -80,14 +81,14 @@ export type UseServiceFiltersResult = {
   setLocation: (value: string) => void;
   categories: string[];
   locations: string[];
-  filteredServices: IService[];
+  filteredServices: IBrowseService[];
   activeFilters: ActiveServiceFilter[];
   clearFilters: () => void;
 };
 
 // Services fetching hook
 export type UseServicesResult = {
-  services: IService[];
+  services: IBrowseService[];
   loading: boolean;
   error: string;
   refetch: () => Promise<void>;

@@ -1,3 +1,7 @@
+
+import VendorServices from "@/features/vendor/components/my-services/VendorServices";
+
+
 import { createPageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = createPageMetadata({
@@ -7,8 +11,9 @@ export const metadata = createPageMetadata({
   noIndex: true,
 });
 
-const VendorServices = () => {
-  return <div />;
+const VendorMyServicesPage = () => {
+
+   return <VendorServices/>;
 };
 
-export default VendorServices;
+export default VendorMyServicesPage;

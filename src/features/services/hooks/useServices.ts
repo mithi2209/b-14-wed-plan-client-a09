@@ -4,12 +4,12 @@
 import { useEffect, useState } from "react";
 
 import { getServices } from "@/lib/actions/service-actions";
-import type {IService,UseServicesResult,} from "../serviceTypes/serviceTypes";
+import type {IBrowseService,UseServicesResult,} from "../serviceTypes/serviceTypes";
 
 
 const useServices = (): UseServicesResult => {
 
-  const [services, setServices] = useState<IService[]>([]);
+  const [services, setServices] = useState<IBrowseService[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 

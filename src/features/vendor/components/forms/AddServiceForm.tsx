@@ -74,6 +74,10 @@ const AddServiceForm = () => {
       // Step 6: Show success message
       toast.success(result.message || "Service created successfully!");
 
+      // Step 7: Navigate to My Services
+      router.push("/dashboard/vendor/my-services");
+
+
       // Step 7: Reset the form
       form.reset();
 
@@ -104,7 +108,7 @@ const AddServiceForm = () => {
 
     <form onSubmit={handleSubmit} className="space-y-6">
 
-      <div className="overflow-hidden rounded-3xl border border-beige bg-linear-to-tl from-white via-ivory to-[#F0E5D5] shadow-[0_12px_40px_rgba(56,40,32,0.05)] dark:border-[#514033] dark:from-[#30241C] dark:via-[#30241C] dark:to-[#49372B]">
+      <div className="overflow-hidden rounded-3xl border border-beige bg-linear-to-br from-white via-ivory to-[#F0E5D5] shadow-[0_12px_40px_rgba(56,40,32,0.05)] dark:border-[#514033] dark:from-[#30241C] dark:via-[#30241C] dark:to-[#49372B]">
 
         {/* Header */}
         <div className="border-b border-beige/80 px-5 py-5 sm:px-8 sm:py-6 dark:border-[#514033]">

@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 
-import type { IService } from "../serviceTypes/serviceTypes";
+import type { IBrowseService } from "../serviceTypes/serviceTypes";
 import { getServiceById } from "@/lib/actions/service-actions";
 
 
@@ -11,7 +11,7 @@ const useServiceDetails = (id: string) => {
 
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
-    const [service, setService] = useState<IService | null>(null);
+    const [service, setService] = useState<IBrowseService | null>(null);
 
   useEffect(() => {
 

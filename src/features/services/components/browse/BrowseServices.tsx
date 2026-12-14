@@ -2,7 +2,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import ServiceCard from "./ServiceCard";
+import ServiceCard from "./BrowseServiceCard";
 
 import ServicesToolbar from "./ServicesToolbar";
 

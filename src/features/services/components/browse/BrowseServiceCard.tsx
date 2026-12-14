@@ -4,24 +4,37 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Card } from "@/components/ui/card";
-import type { IService } from "../../serviceTypes/serviceTypes";
+
+import type {IBrowseService} from "../../serviceTypes/serviceTypes";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
+import { ArrowUpRight,MapPin,Sparkles,} from "lucide-react";
 
 interface ServiceCardProps {
-  service: IService;
+  service: IBrowseService;
 }
 
-const ServiceCard = ({ service }: ServiceCardProps) => {
+
+
+const ServiceCard = ({service}: ServiceCardProps)  => {
 
   const reduceMotion = useReducedMotion();
 
   const formatPrice = (price: number) =>
-    new Intl.NumberFormat("en-BD").format(price);
+  new Intl.NumberFormat("en-BD").format(price);
 
   const vendorName = service.vendor?.name || "Wedding Professional";
+
+    const cardAnimation = {
+    initial: reduceMotion ? false : { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: {
+      duration: 0.55,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+    whileHover: reduceMotion ? undefined : { y: -5 },
+  };
 
   return (
 
@@ -147,6 +160,9 @@ const ServiceCard = ({ service }: ServiceCardProps) => {
       </div>
     </motion.article>
   );
+
+   
 };
 
 export default ServiceCard;
+

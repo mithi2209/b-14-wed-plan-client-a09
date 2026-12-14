@@ -2,7 +2,7 @@
 
 import { createPageMetadata } from "@/lib/pageMetadata";
 
-import AddServiceForm from "@/features/services/components/forms/AddServiceForm";
+import AddServiceForm from "@/features/vendor/components/forms/AddServiceForm";
 
 
 export const metadata = createPageMetadata({

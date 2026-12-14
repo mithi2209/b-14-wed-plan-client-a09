@@ -1,27 +1,18 @@
 
 "use client";
 
-import { useState } from "react";
 
-import {
-  usePathname,
-  useRouter,
-  useSearchParams,
-} from "next/navigation";
+import {usePathname,useRouter,useSearchParams,} from "next/navigation";
 
 
-import type {
-  IService,
-  ActiveServiceFilter,
-  UseServiceFiltersResult,
+import type {IBrowseService,ActiveServiceFilter,UseServiceFiltersResult,
 } from "../serviceTypes/serviceTypes";
 
 
 
 
 const useServiceFilters = (
-
-    services: IService[],
+    services: IBrowseService[],
     ): UseServiceFiltersResult => {
 
 

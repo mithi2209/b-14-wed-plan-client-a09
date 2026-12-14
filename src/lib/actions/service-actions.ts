@@ -1,12 +1,12 @@
 // --Next.js Server Actions for frontend-triggered operations---# Service fetching and CRUD
 
 
-import type { IService } from "@/features/services/serviceTypes/serviceTypes"
+import type { IBrowseService } from "@/features/services/serviceTypes/serviceTypes"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_API_URL ;
 
 
-export const getServices = async ():Promise<IService[]> => {
+export const getServices = async ():Promise<IBrowseService[]> => {
 
     try {
 
@@ -42,7 +42,7 @@ export const getServices = async ():Promise<IService[]> => {
 
 export const getServiceById = async (
     id: string,
-  ): Promise<IService> => {
+  ): Promise<IBrowseService> => {
 
   try {
     const response = await fetch(`${API_BASE_URL}/api/services/${id}`, {
