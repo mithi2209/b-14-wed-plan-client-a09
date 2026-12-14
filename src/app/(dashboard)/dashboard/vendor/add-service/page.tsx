@@ -18,12 +18,12 @@ const AddNewService = () => {
 
   return (
 
-      <main className="min-h-screen bg-ivory px-4 py-10 dark:bg-dark-espresso sm:px-6 lg:px-8 lg:py-14">
+      <main className=" relative min-h-screen overflow-hidden bg-ivory px-1.5 py-8 sm:px-6 sm:py-10 lg:px-8 dark:bg-dark-espresso">
 
-      <section className="mx-auto w-full max-w-7xl">
+      <section className="relative mx-auto w-full max-w-7xl">
 
         {/* Page Header */}
-        <div className="mb-9">
+        <div className="mb-9   ">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-antique-gold/30 bg-antique-gold/10 px-3.5 py-1.5">
             <span className="size-1.5 rounded-full bg-antique-gold" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mocha dark:text-[#D7B994]">

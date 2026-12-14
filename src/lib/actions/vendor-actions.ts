@@ -2,7 +2,14 @@
 
 import getClientJwtToken from "@/lib/jwtTokens/clientJwt-token";
 
-import { CreateServiceData, CreateServiceResponse, IVendorService, MyServicesResponse } from "@/types/service";
+import type {CreateServiceData,
+  CreateServiceResponse,
+  IVendorService,
+  MyServicesResponse,
+  UpdateServiceResponse,
+} from "@/types/service";
+
+
 
 // Vendor operations
 const API_BASE_URL=process.env.NEXT_PUBLIC_BASE_API_URL;
@@ -26,6 +33,7 @@ export const createService = async (
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
+      cache: "no-store",
       body: JSON.stringify(serviceData),
     });
 
@@ -65,6 +73,7 @@ export const getMyServices = async (): Promise<IVendorService[]> => {
         headers: {
           Authorization: `Bearer ${token}`,
         },
+        cache: "no-store",
       }
     );
 
@@ -86,4 +95,78 @@ export const getMyServices = async (): Promise<IVendorService[]> => {
 
   }
 
+};
+
+
+
+
+// update one service by ID after editing
+export const updateService = async (
+    serviceId: string,
+    serviceData: CreateServiceData
+  ): Promise<UpdateServiceResponse> => {
+
+  try {
+
+    // Step 1: Get the JWT token
+    const token = await getClientJwtToken();
+
+    // Step 2: Send updated information to the backend
+    const response = await fetch(
+      `${API_BASE_URL}/api/services/${serviceId}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+        body: JSON.stringify(serviceData),
+      }
+    );
+
+    // Step 3: Read the backend response
+    const data: UpdateServiceResponse = await response.json();
+
+    // Step 4: Check whether the update was successful
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Failed to update service.");
+    }
+
+    return data;
+  } 
+  catch (error) {
+    console.error("Error updating service:", error);
+    throw error;
+  }
+};
+
+
+
+// Get one service by ID for editing
+export const getMyServiceById = async (
+  serviceId: string
+): Promise<IVendorService> => {
+
+  // Get the logged-in vendor's JWT token
+  const token = await getClientJwtToken();
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/services/my-services/${serviceId}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch service.");
+  }
+
+  return data.service;
 };

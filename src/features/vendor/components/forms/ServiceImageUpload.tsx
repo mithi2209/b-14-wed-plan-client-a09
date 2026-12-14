@@ -1,8 +1,4 @@
 
-
-
-
-
 "use client";
 
 import Image from "next/image";
@@ -11,26 +7,27 @@ import type { ChangeEvent, RefObject } from "react";
 
 interface ServiceImageUploadProps {
   previewUrl: string;
+  existingImageUrl?: string;
   imageInputRef: RefObject<HTMLInputElement | null>;
   handleImageChange: (event: ChangeEvent<HTMLInputElement>) => void;
   removeImage: () => void;
 }
 
-const inputClass =
-  "h-[50px] w-full rounded-xl border border-[#E5D7C6] bg-white/80 px-4 text-sm text-espresso outline-none transition-all duration-300 placeholder:text-[#A99A8B] hover:border-[#C7AD91] focus:border-antique-gold focus:ring-4 focus:ring-antique-gold/10 dark:border-[#514033] dark:bg-[#211912]/60 dark:text-[#F5EADF] dark:placeholder:text-soft-mocha dark:hover:border-[#8D7056] dark:focus:border-antique-gold";
-
 const ServiceImageUpload = ({
+  previewUrl,
+  existingImageUrl,
+  imageInputRef,
+  handleImageChange,
+  removeImage,
+}: ServiceImageUploadProps) => {
 
-    previewUrl,
-    imageInputRef,
-    handleImageChange,
-    removeImage,
-    }: ServiceImageUploadProps) => {
-
+  // Show the newly selected image first.
+  // Otherwise, show the existing service image.
+  const displayedImage = previewUrl || existingImageUrl || "";
 
   return (
-    
     <div className="space-y-5">
+
       <div>
         <h3 className="text-sm font-semibold text-espresso dark:text-[#F5EADF]">
           Service Image <span className="text-red-500">*</span>
@@ -43,24 +40,39 @@ const ServiceImageUpload = ({
 
       {/* Image Preview / Upload */}
       <div className="relative">
-        {previewUrl ? (
+
+        {displayedImage ? (
           <div className="relative aspect-video overflow-hidden rounded-2xl">
+
             <Image
-              src={previewUrl}
-              alt="Selected service preview"
+              src={displayedImage}
+              alt="Service preview"
               fill
               unoptimized
               className="object-cover"
             />
 
-            <button
-              type="button"
-              onClick={removeImage}
-              aria-label="Remove selected image"
-              className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-red-600"
+            {/* Change image option */}
+            <label
+              htmlFor="imageFile"
+              className="absolute bottom-3 left-3 z-10 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-black/70 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-black"
             >
-              <X size={18} />
-            </button>
+              <Upload size={14} />
+              Change Image
+            </label>
+
+            {/* Remove newly selected image */}
+            {previewUrl && (
+              <button
+                type="button"
+                onClick={removeImage}
+                aria-label="Remove selected image"
+                className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-red-600"
+              >
+                <X size={18} />
+              </button>
+            )}
+
           </div>
         ) : (
           <label
@@ -90,6 +102,7 @@ const ServiceImageUpload = ({
           </label>
         )}
 
+        {/* Hidden file input */}
         <input
           ref={imageInputRef}
           id="imageFile"
@@ -99,6 +112,7 @@ const ServiceImageUpload = ({
           onChange={handleImageChange}
           className="hidden"
         />
+
       </div>
 
       {/* Upload Information */}
@@ -115,33 +129,6 @@ const ServiceImageUpload = ({
         </div>
       </div>
 
-      {/* Optional Image URL */}
-      {/* <div>
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <label
-            htmlFor="imageUrl"
-            className="text-sm font-semibold text-espresso dark:text-[#F5EADF]"
-          >
-            Image URL
-          </label>
-
-          <span className="rounded-full bg-beige/70 px-2.5 py-1 text-[10px] font-semibold text-mocha dark:bg-[#49372B] dark:text-[#D7B994]">
-            Optional
-          </span>
-        </div>
-
-        <input
-          id="imageUrl"
-          name="imageUrl"
-          type="url"
-          placeholder="https://example.com/image.jpg"
-          className={inputClass}
-        />
-
-        <p className="mt-2 text-[11px] leading-5 text-[#9A8674] dark:text-[#BCA58E]">
-          Optional external image URL. Uploading an image file is still required.
-        </p>
-      </div> */}
     </div>
   );
 };

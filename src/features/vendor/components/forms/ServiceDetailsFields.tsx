@@ -1,10 +1,13 @@
 
 
 
-
 import { MapPin } from "lucide-react";
 import { SERVICE_CATEGORIES } from "@/config/serviceFilterOptions";
+import type { CreateServiceData } from "@/types/service";
 
+interface ServiceDetailsFieldsProps {
+  initialValues?: Partial<CreateServiceData>;
+}
 
 const inputClass =
   "h-[50px] w-full rounded-xl border border-[#E5D7C6] bg-white/80 px-4 text-sm text-espresso outline-none transition-all duration-300 placeholder:text-[#A99A8B] hover:border-[#C7AD91] focus:border-antique-gold focus:ring-4 focus:ring-antique-gold/10 dark:border-[#514033] dark:bg-[#211912]/60 dark:text-[#F5EADF] dark:placeholder:text-soft-mocha dark:hover:border-[#8D7056] dark:focus:border-antique-gold";
@@ -12,13 +15,12 @@ const inputClass =
 const labelClass =
   "mb-2 block text-sm font-semibold text-espresso dark:text-[#F5EADF]";
 
-
-const ServiceDetailsFields = () => {
-
-
+const ServiceDetailsFields = ({
+  initialValues,
+}: ServiceDetailsFieldsProps) => {
   return (
-
     <div className="space-y-5">
+
       {/* Service Name */}
       <div>
         <label htmlFor="serviceName" className={labelClass}>
@@ -30,6 +32,7 @@ const ServiceDetailsFields = () => {
           name="serviceName"
           type="text"
           required
+          defaultValue={initialValues?.serviceName ?? ""}
           placeholder="e.g. Luxury Wedding Photography"
           className={inputClass}
         />
@@ -37,6 +40,7 @@ const ServiceDetailsFields = () => {
 
       {/* Category and Price */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
         <div>
           <label htmlFor="category" className={labelClass}>
             Service Category <span className="text-red-500">*</span>
@@ -46,7 +50,7 @@ const ServiceDetailsFields = () => {
             id="category"
             name="category"
             required
-            defaultValue=""
+            defaultValue={initialValues?.category ?? ""}
             className={`${inputClass} appearance-none`}
           >
             <option value="" disabled>
@@ -75,9 +79,10 @@ const ServiceDetailsFields = () => {
               id="price"
               name="price"
               type="number"
-              min="0"
+              min="1"
               step="1"
               required
+              defaultValue={initialValues?.price ?? ""}
               placeholder="25000"
               className={`${inputClass} pl-14`}
             />
@@ -102,6 +107,7 @@ const ServiceDetailsFields = () => {
             name="location"
             type="text"
             required
+            defaultValue={initialValues?.location ?? ""}
             placeholder="e.g. Dhaka, Bangladesh"
             className={`${inputClass} pl-11`}
           />
@@ -125,12 +131,15 @@ const ServiceDetailsFields = () => {
           name="description"
           required
           rows={6}
+          defaultValue={initialValues?.description ?? ""}
           placeholder="Describe your service, what makes it special, and what couples can expect..."
           className="w-full resize-y rounded-xl border border-[#E5D7C6] bg-white/80 px-4 py-3 text-sm leading-7 text-espresso outline-none transition-all duration-300 placeholder:text-[#A99A8B] hover:border-[#C7AD91] focus:border-antique-gold focus:ring-4 focus:ring-antique-gold/10 dark:border-[#514033] dark:bg-dark-espresso/60 dark:text-[#F5EADF] dark:placeholder:text-soft-mocha dark:hover:border-[#8D7056] dark:focus:border-antique-gold"
         />
       </div>
+
     </div>
   );
 };
 
 export default ServiceDetailsFields;
+

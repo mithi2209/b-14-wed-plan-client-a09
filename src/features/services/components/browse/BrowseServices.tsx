@@ -2,7 +2,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import ServiceCard from "./BrowseServiceCard";
+import BrowseServiceCard from "../browseServiceCard/BrowseServiceCard";
 
 import ServicesToolbar from "./ServicesToolbar";
 
@@ -12,6 +12,7 @@ import ServicesGridSkeleton from "./ServicesGridSkeleton";
 import BrowseServicesHeader from "./BrowseServicesHeader";
 
 import useServiceFilters from "../../hooks/useServiceFilters";
+import BrowseServicesBackground from './BrowseServicesBackground';
 
 
 const BrowseServices = () => {
@@ -27,16 +28,14 @@ const BrowseServices = () => {
   } = useServiceFilters(services);
 
   return (
+<main className=" min-h-screen bg-ivory dark:bg-dark-espresso">
+  <BrowseServicesHeader />
 
-    <main className="min-h-screen bg-ivory dark:bg-dark-espresso">
+  <section className="relative isolate  overflow-hidden">
+    <BrowseServicesBackground />
 
-      {/* Header */}
-      <BrowseServicesHeader />
+    <div className="relative z-10 mx-auto w-full container px-4 py-9 sm:px-6 lg:px-8 lg:py-18">
 
-      {/* Services section */}
-      <section className="mx-auto w-full container px-4 py-9  lg:py-18 sm:px-6 lg:px-8">
-
-        {/* Loading state */}
         {loading && <ServicesGridSkeleton />}
 
         {/* Error state */}
@@ -133,7 +132,7 @@ const BrowseServices = () => {
             {filteredServices.length > 0 ? (
               <div className="grid grid-cols-1 justify-center items-center gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-10">
                 {filteredServices.map((service) => (
-                  <ServiceCard key={service._id} service={service} />
+                  <BrowseServiceCard key={service._id} service={service} />
                 ))}
               </div>
             ) : (
@@ -154,8 +153,9 @@ const BrowseServices = () => {
             description="There are no wedding services to explore right now. Please check back soon."
           />
         )}
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
   );
 };
 

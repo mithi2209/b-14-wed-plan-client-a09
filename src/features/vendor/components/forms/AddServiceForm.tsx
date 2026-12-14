@@ -1,31 +1,30 @@
 
+
 "use client";
 
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
+
+import { motion } from "framer-motion";
+import { ArrowUpRight, LoaderCircle } from "lucide-react";
 
 import ServiceImageUpload from "./ServiceImageUpload";
-import useServiceImage from "@/features/services/hooks/useServiceImage";
 import ServiceDetailsFields from "./ServiceDetailsFields";
+import useServiceImage from "@/features/services/hooks/useServiceImage";
 
 import { createService } from "@/lib/actions/vendor-actions";
-
 import { uploadProfileImage } from "@/lib/uploadImage/uploadImage";
-
-import { useRouter } from "next/navigation";
 
 const AddServiceForm = () => {
 
-  const { imageFile,previewUrl ,imageInputRef,
-    handleImageChange,
-    removeImage,
+  const {imageFile,previewUrl,imageInputRef,handleImageChange,removeImage,
   } = useServiceImage();
 
   const [loading, setLoading] = useState(false);
-
   const router = useRouter();
 
+  // handle create button
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -39,7 +38,6 @@ const AddServiceForm = () => {
     const form = e.currentTarget;
 
     try {
-
       setLoading(true);
 
       // Step 2: Get the form data
@@ -47,7 +45,7 @@ const AddServiceForm = () => {
 
       const serviceData = {
         serviceName: (formData.get("serviceName") as string).trim(),
-        
+
         category: formData.get("category") as string,
 
         price: Number(formData.get("price")),
@@ -69,47 +67,33 @@ const AddServiceForm = () => {
       // Step 5: Send the service data to Express
       const result = await createService(newService);
 
-      console.log("dataa" ,result)
-
       // Step 6: Show success message
       toast.success(result.message || "Service created successfully!");
 
       // Step 7: Navigate to My Services
       router.push("/dashboard/vendor/my-services");
 
-
       // Step 7: Reset the form
       form.reset();
 
       removeImage();
-     
-
-    } 
-    catch (error) {
+    } catch (error) {
       console.error("Add service error:", error);
 
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to create service."
+        error instanceof Error ? error.message : "Failed to create service.",
       );
-
-    } 
-    finally {
+    } finally {
       setLoading(false);
     }
-
-    
   };
-
-
 
   return (
 
     <form onSubmit={handleSubmit} className="space-y-6">
 
       <div className="overflow-hidden rounded-3xl border border-beige bg-linear-to-br from-white via-ivory to-[#F0E5D5] shadow-[0_12px_40px_rgba(56,40,32,0.05)] dark:border-[#514033] dark:from-[#30241C] dark:via-[#30241C] dark:to-[#49372B]">
-
+        
         {/* Header */}
         <div className="border-b border-beige/80 px-5 py-5 sm:px-8 sm:py-6 dark:border-[#514033]">
           <div className="flex items-center gap-3">
@@ -131,7 +115,6 @@ const AddServiceForm = () => {
 
         {/* Two Components */}
         <div className="grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:gap-10">
-
           <ServiceDetailsFields />
 
           <ServiceImageUpload
@@ -145,17 +128,44 @@ const AddServiceForm = () => {
         {/* Footer */}
         <div className="flex flex-col-reverse gap-4 border-t border-beige/80 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 dark:border-[#514033]">
           <p className="text-xs leading-5 text-[#8D7967] dark:text-[#BCA58E]">
-            Fields marked with <span className="text-red-500">*</span> are required.
+            Fields marked with <span className="text-red-500">*</span> are
+            required.
           </p>
 
-          <button
+          <motion.button
             type="submit"
             disabled={loading}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-linear-to-r from-espresso to-mocha px-7 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 dark:from-antique-gold dark:to-[#D0AD84] dark:text-espresso"
+            initial="rest"
+            whileHover={loading ? "rest" : "hover"}
+            whileTap={loading ? undefined : { scale: 0.97 }}
+            variants={{
+              rest: { y: 0, scale: 1 },
+              hover: { y: -2, scale: 1.015 },
+            }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="group inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-xl bg-linear-to-r from-espresso via-mocha to-espresso bg-size-[200%_100%] bg-left px-7 text-sm font-semibold text-white shadow-lg shadow-espresso/15 transition-[background-position,box-shadow] duration-500 hover:bg-right hover:shadow-xl hover:shadow-espresso/20 disabled:cursor-not-allowed disabled:opacity-60 dark:from-antique-gold dark:via-[#D0AD84] dark:to-antique-gold dark:text-espresso"
           >
-            {loading ? "Creating..." : "Create Service"}
-            <ArrowUpRight size={17} />
-          </button>
+            {loading ? (
+              <>
+                <LoaderCircle className="size-4 animate-spin" />
+                Creating...
+              </>
+            ) : (
+              <>
+                <span>Create Service</span>
+
+                <motion.span
+                  variants={{
+                    rest: { x: 0, y: 0 },
+                    hover: { x: 3, y: -3 },
+                  }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                >
+                  <ArrowUpRight size={17} />
+                </motion.span>
+              </>
+            )}
+          </motion.button>
         </div>
       </div>
     </form>

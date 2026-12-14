@@ -50,3 +50,10 @@ export interface MyServicesResponse {
   totalServices: number;
   services: IVendorService[];
 }
+
+
+// Response received after updating a service
+export interface UpdateServiceResponse {
+  success: boolean;
+  message: string;
+}

@@ -5,11 +5,11 @@ import { Sparkles } from "lucide-react";
 
 import ErrorState from "@/app/ErrorState";
 
-import VendorServiceCard from "./VendorServiceCard";
 import VendorServicesEmpty from "./VendorServicesEmpty";
 import VendorServicesHeader from "./VendorServicesHeader";
 import VendorServicesSkeleton from "./VendorServicesSkeleton";
 import VendorServicesBackground from "./VendorServicesBackground";
+import VendorServiceCard from "../vendorServiceCard/VendorServiceCard";
 
 import useFetchVendorServices from "../../hooks/useFetchVendorServices";
 
@@ -21,7 +21,7 @@ const VendorServices = () => {
   return (
 
     <main className="relative isolate  overflow-hidden bg-ivory dark:bg-dark-espresso">
-      
+
       {/* Background Animation */}
       <VendorServicesBackground />
 
@@ -93,7 +93,7 @@ const VendorServices = () => {
                     <VendorServiceCard
                       key={service._id}
                       service={service}
-                      href={`/dashboard/vendor/edit-service/${service._id}`}
+                      href={`/dashboard/vendor/my-services/${service._id}/edit-service`}
                     />
                   ))}
                 </div>
