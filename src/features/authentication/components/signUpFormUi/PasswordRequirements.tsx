@@ -12,7 +12,7 @@ interface Props {
 
 const PasswordRequirements = ({ password }: Props) => {
     return (
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="mt-3 flex flex-wrap gap-2 ">
       {passwordRules.map((rule) => {
         const valid = rule.test(password);
 

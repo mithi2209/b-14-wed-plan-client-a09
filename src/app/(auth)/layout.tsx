@@ -8,8 +8,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import Loading from "@/components/shared/Loading";
-import Navbar from "@/components/shared/navbar/Navbar";
-import Footer from "@/components/shared/footer/Footer";
+
 
 
 const ProtectedRoute = ({ children,}: Readonly<{
@@ -30,18 +29,7 @@ const ProtectedRoute = ({ children,}: Readonly<{
   // }
 
 
-  return (
-
-      <main className="min-h-screen bg-ivory dark:bg-dark-espresso">
-
-  
-
-        {children}
-
-
-     
-    </main>
-  );
+   return <>{children}</>;
 };
 
 export default ProtectedRoute;
