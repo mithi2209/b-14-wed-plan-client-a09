@@ -17,6 +17,8 @@ import { authClient } from "@/lib/auth-client";
 import SignInSubmitButton from "./SignInSubmitButton";
 import GoogleSignInButton from "../GoogleSignInButton";
 
+
+
 const SignInForm = () => {
 
   const router = useRouter();
@@ -52,14 +54,16 @@ const SignInForm = () => {
 
       router.push("/dashboard");
       router.refresh();
-    } catch (error) {
+    } 
+    catch (error) {
       const message =
         error instanceof Error
           ? error.message
           : "Something went wrong. Please try again.";
 
       toast.error(message);
-    } finally {
+    } 
+    finally {
       setLoading(false);
     }
   };

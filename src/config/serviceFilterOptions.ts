@@ -1,9 +1,8 @@
 
 
 export const SERVICE_CATEGORIES = [
-  "Photography",
+  "Photography & Videography",
   "Wedding Fashion",
-  "Videography",
   "Wedding Venue",
   "Catering",
   "Wedding Decoration",

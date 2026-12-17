@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const AuthHeader = () => {
   return (
-    <header className="w-full border-b border-[#E8DCCB]/70 bg-ivory/90 dark:border-[#514033] dark:bg-dark-espresso/90">
+    <header className="w-full border-b border-beige/70 bg-ivory/90 dark:border-[#514033] dark:bg-dark-espresso/90">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
         {/* Logo */}
         <Link

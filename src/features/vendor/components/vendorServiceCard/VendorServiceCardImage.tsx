@@ -16,6 +16,7 @@ interface VendorServiceCardImageProps {
 const VendorServiceCardImage = ({
   service,
 }: VendorServiceCardImageProps) => {
+  
   const imageSrc =
     service.images?.[0] || service.image || service.imageUrl;
 
@@ -38,7 +39,7 @@ const VendorServiceCardImage = ({
           </div>
 
           {/* Background Tint */}
-          <div className="absolute inset-0 z-[1] bg-black/10" />
+          <div className="absolute inset-0 z-1 bg-black/10" />
 
           {/* Sharp Foreground Image */}
           <div className="absolute inset-0 z-10">

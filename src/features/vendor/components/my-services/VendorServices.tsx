@@ -94,6 +94,7 @@ const VendorServices = () => {
                       key={service._id}
                       service={service}
                       href={`/dashboard/vendor/my-services/${service._id}/edit-service`}
+                      onDeleted={refetch}
                     />
                   ))}
                 </div>

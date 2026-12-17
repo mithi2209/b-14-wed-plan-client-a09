@@ -3,6 +3,7 @@
 import { createPageMetadata } from "@/lib/pageMetadata";
 
 import SignUpForm from "@/features/authentication/components/signUpFormUi/SignUpForm";
+
 import AuthPageLayout from "@/features/authentication/components/authLayout/AuthPageLayout";
 
 export const metadata = createPageMetadata({
@@ -14,9 +15,13 @@ export const metadata = createPageMetadata({
 });
 
 const SignUpPage = () => {
+
   return (
+
     <AuthPageLayout>
+
       <SignUpForm />
+      
     </AuthPageLayout>
   );
 };

@@ -1,9 +1,9 @@
 
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-
 import type { IVendorService } from "@/types/service";
+
+import { motion, useReducedMotion } from "framer-motion";
 
 import VendorServiceCardImage from "./VendorServiceCardImage";
 import VendorServiceCardDetails from "./VendorServiceCardDetails";
@@ -12,12 +12,15 @@ import VendorServiceCardFooter from "./VendorServiceCardFooter";
 interface VendorServiceCardProps {
   service: IVendorService;
   href?: string;
+  onDeleted: () => void;
 }
 
 const VendorServiceCard = ({
-  service,
-  href,
-}: VendorServiceCardProps) => {
+    service,
+    href,
+    onDeleted,
+  }: VendorServiceCardProps) => {
+    
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -46,6 +49,7 @@ const VendorServiceCard = ({
         <VendorServiceCardFooter
           service={service}
           href={href}
+          onDeleted={onDeleted}
         />
       </div>
 

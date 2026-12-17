@@ -57,7 +57,7 @@ export const createService = async (
 };
 
 
-// Get all services submitted by the logged-in vendor
+// Get allservices submitted by the logged-in vendor
 export const getMyServices = async (): Promise<IVendorService[]> => {
 
   try {
@@ -145,8 +145,8 @@ export const updateService = async (
 
 // Get one service by ID for editing
 export const getMyServiceById = async (
-  serviceId: string
-): Promise<IVendorService> => {
+    serviceId: string
+  ): Promise<IVendorService> => {
 
   // Get the logged-in vendor's JWT token
   const token = await getClientJwtToken();
@@ -156,7 +156,7 @@ export const getMyServiceById = async (
     {
       method: "GET",
       headers: {
-        Authorization: `Bearer ${token}`,
+        Authorization:`Bearer ${token}`,
       },
       cache: "no-store",
     }
@@ -164,9 +164,53 @@ export const getMyServiceById = async (
 
   const data = await response.json();
 
+
   if (!response.ok) {
     throw new Error(data.message || "Failed to fetch service.");
   }
 
   return data.service;
 };
+
+
+
+
+// Delete a vendor's service
+export const deleteService = async (
+  serviceId: string
+): Promise<{ success: boolean; message: string }> => {
+
+  try {
+
+    // Get the logged-in vendor's JWT token
+    const token = await getClientJwtToken();
+
+    // Send DELETE request to the backend
+    const response = await fetch(
+      `${API_BASE_URL}/api/services/${serviceId}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+      }
+    );
+
+    const data = await response.json();
+
+    // Check whether the request was successful
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Failed to delete service.");
+    }
+
+    return data;
+
+  } 
+  catch (error) {
+    console.error("Error deleting service:", error);
+    throw error;
+  }
+};
+
+
