@@ -5,8 +5,6 @@ import { useState } from "react";
 
 import {AlertTriangle,Trash2,} from "lucide-react";
 
-import { motion, useReducedMotion } from "framer-motion";
-
 import {AlertDialog, AlertDialogAction,AlertDialogCancel,AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
@@ -14,18 +12,19 @@ import {AlertDialog, AlertDialogAction,AlertDialogCancel,AlertDialogContent,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { cn } from "@/lib/utils";
 
 interface DeleteServiceDialogProps {
   serviceName: string;
   onDelete: () => Promise<void>;
+  className?: string;
 }
 
 const DeleteServiceDialog = ({
     serviceName,
     onDelete,
+    className,
     }: DeleteServiceDialogProps) => {
-
-  const shouldReduceMotion = useReducedMotion();
 
   const [deleting, setDeleting] = useState(false);
 
@@ -45,16 +44,14 @@ const DeleteServiceDialog = ({
     <AlertDialog>
 
       {/* Delete Button */}
-      <AlertDialogTrigger>
-
-        <motion.div
-          whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-            className="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-red-200 bg-red-50 px-2.5 text-xs font-semibold text-red-600 transition-all duration-300 hover:border-red-300 hover:bg-red-100 hover:shadow-md dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400 dark:hover:border-red-800 dark:hover:bg-red-950/60 lg:w-auto lg:px-3"
-        >
-          <Trash2 size={14} />
-          <span>Delete Service</span>
-        </motion.div>
+      <AlertDialogTrigger
+        className={cn(
+          "inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-red-200 bg-red-50 px-3 text-xs font-semibold text-red-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-300 hover:bg-red-100 hover:shadow-md active:scale-[0.97] dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400 dark:hover:border-red-800 dark:hover:bg-red-950/60",
+          className,
+        )}
+      >
+        <Trash2 size={14} className="shrink-0" />
+        <span className="truncate">Delete</span>
       </AlertDialogTrigger>
 
       {/* Confirmation Popup */}

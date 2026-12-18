@@ -214,3 +214,32 @@ export const deleteService = async (
 };
 
 
+// Update service availability
+export const updateServiceAvailability = async (
+    serviceId: string,
+    isActive: boolean
+  ) => {
+    
+  const token = await getClientJwtToken();
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/services/${serviceId}/availability`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ isActive }),
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Failed to update availability.");
+  }
+
+  return data;
+};
+

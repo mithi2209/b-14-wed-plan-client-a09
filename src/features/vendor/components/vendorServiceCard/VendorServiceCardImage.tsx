@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { Sparkles, Tag } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 import type { IVendorService } from "@/types/service";
 
@@ -68,14 +68,9 @@ const VendorServiceCardImage = ({
           className={className}
         />
       </div>
-
-      {/* Category */}
-      <div className="absolute bottom-3 left-3 z-30 flex items-center gap-1.5 text-xs font-medium text-white">
-        <Tag size={12} />
-        {service.category}
-      </div>
     </div>
   );
 };
-
+// 
 export default VendorServiceCardImage;
+

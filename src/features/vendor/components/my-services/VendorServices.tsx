@@ -58,7 +58,7 @@ const VendorServices = () => {
             {services.length > 0 ? (
               <>
                 {/* Section Heading */}
-                <div className="flex flex-wrap items-center justify-between gap-3 sm:mb-6 mb-10 mt-12 md:mt-16   ">
+                <div className="flex flex-wrap items-center justify-between gap-3 sm:mb-6 mb-10 mt-12 md:mt-16  px-4 ">
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <span className="h-px w-6 bg-antique-gold" />
@@ -88,7 +88,7 @@ const VendorServices = () => {
                 </div>
 
                 {/* Service Cards */}
-                <div className="grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 px-2 ">
                   {services.map((service) => (
                     <VendorServiceCard
                       key={service._id}
@@ -98,6 +98,7 @@ const VendorServices = () => {
                     />
                   ))}
                 </div>
+            
               </>
             ) : (
               <div className="w-full ">

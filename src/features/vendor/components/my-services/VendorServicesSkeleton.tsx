@@ -4,14 +4,13 @@
 import { Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
-const skeletonCards = [1, 2, 3];
+const skeletonCards = Array.from({ length: 9 }, (_, index) => index + 1);
 
 const VendorServiceCardSkeleton = ({
-    index,
-  }: {
-    index: number;
-  }) => {
-
+  index,
+}: {
+  index: number;
+}) => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -23,10 +22,10 @@ const VendorServiceCardSkeleton = ({
         delay: index * 0.1,
         ease: "easeOut",
       }}
-      className="w-full overflow-hidden rounded-2xl border border-beige/80 bg-white/75 dark:border-[#514033] dark:bg-[#30241C]/80"
+      className="mx-auto w-full max-w-[400px] overflow-hidden rounded-2xl border border-beige/80 bg-white/75 shadow-[0_4px_18px_rgba(56,40,32,0.03)] dark:border-[#514033] dark:bg-[#30241C]/80"
     >
       {/* Image Placeholder */}
-      <div className="relative aspect-video overflow-hidden bg-beige/70 dark:bg-[#49372B]/70">
+      <div className="relative h-60 overflow-hidden bg-beige/70 dark:bg-[#49372B]/70">
         {!shouldReduceMotion && (
           <motion.div
             initial={{ x: "-100%" }}
@@ -41,41 +40,49 @@ const VendorServiceCardSkeleton = ({
           />
         )}
 
-        {/* Image Label */}
-        <div className="absolute left-4 top-4 h-6 w-20 rounded-full bg-white/60 dark:bg-mocha/50" />
-
-        {/* Image Corner Detail */}
-        <div className="absolute bottom-4 right-4 size-9 rounded-xl bg-white/50 dark:bg-mocha/50" />
+        {/* Status Badge */}
+        <div className="absolute left-3 top-3 h-7 w-20 rounded-full bg-white/65 dark:bg-mocha/50" />
       </div>
 
       {/* Card Content */}
-      <div className="space-y-4 p-4 sm:p-5">
-        {/* Category */}
-        <div className="h-3 w-24 rounded-full bg-[#DCCAB5] dark:bg-[#66513D]" />
+      <div className="p-4 sm:p-5">
+        {/* Title + Category */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="h-5 w-4/5 rounded-full bg-[#DCCAB5]/90 dark:bg-[#66513D]" />
+            <div className="h-5 w-2/5 rounded-full bg-[#DCCAB5]/70 dark:bg-[#66513D]/70" />
+          </div>
 
-        {/* Title */}
-        <div className="space-y-2">
-          <div className="h-5 w-4/5 rounded-full bg-[#DCCAB5]/90 dark:bg-[#66513D]" />
-          <div className="h-5 w-2/5 rounded-full bg-[#DCCAB5]/70 dark:bg-[#66513D]/70" />
+          <div className="h-6 w-24 shrink-0 rounded-full bg-[#EFE6DA] dark:bg-[#49372B]" />
         </div>
 
         {/* Location */}
-        <div className="flex items-center gap-2">
-          <div className="size-3.5 rounded-full bg-[#DCCAB5] dark:bg-[#66513D]" />
-          <div className="h-3 w-28 rounded-full bg-beige dark:bg-[#514033]" />
+        <div className="mt-2.5 flex items-center gap-2">
+          <div className="size-3.5 shrink-0 rounded-full bg-[#DCCAB5] dark:bg-[#66513D]" />
+          <div className="h-3 w-32 max-w-full rounded-full bg-beige dark:bg-[#514033]" />
         </div>
 
-        {/* Divider */}
-        <div className="h-px w-full bg-beige/80 dark:bg-[#514033]" />
+        {/* Footer */}
+        <div className="mt-4 border-t border-[#EDE4D9] pt-3.5 dark:border-[#514033]">
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+            {/* Price */}
+            <div className="min-w-0 space-y-2">
+              <div className="h-2.5 w-20 rounded-full bg-beige dark:bg-[#514033]" />
+              <div className="h-6 w-28 rounded-full bg-[#DCCAB5] dark:bg-[#66513D]" />
+            </div>
 
-        {/* Price and Action */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="space-y-2">
-            <div className="h-3 w-14 rounded-full bg-beige dark:bg-[#514033]" />
-            <div className="h-5 w-24 rounded-full bg-[#DCCAB5] dark:bg-[#66513D]" />
+            {/* Availability Toggle */}
+            <div className="h-9 w-full rounded-lg bg-green-100/90 dark:bg-green-950/40 sm:w-28" />
           </div>
 
-          <div className="h-10 w-28 rounded-xl bg-beige dark:bg-[#66513D]" />
+          {/* Availability Note */}
+          <div className="mt-2 h-3 w-36 max-w-full rounded-full bg-beige dark:bg-[#514033]" />
+
+          {/* Action Buttons */}
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="h-10 rounded-xl bg-[#EFE6DA] dark:bg-[#66513D]" />
+            <div className="h-10 rounded-xl bg-red-100/80 dark:bg-red-950/30" />
+          </div>
         </div>
       </div>
     </motion.div>
@@ -136,9 +143,7 @@ const VendorServicesSkeleton = () => {
         className="mt-9 flex items-center justify-center gap-2"
       >
         <motion.span
-          animate={
-            shouldReduceMotion ? undefined : { rotate: 360 }
-          }
+          animate={shouldReduceMotion ? undefined : { rotate: 360 }}
           transition={{
             duration: 3,
             repeat: Infinity,
