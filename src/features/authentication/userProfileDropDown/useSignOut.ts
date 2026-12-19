@@ -16,6 +16,7 @@ interface UseSignOutOptions {
 
 /** Shared sign-out flow used by the profile menu and the dashboard sidebar. */
 export function useSignOut({ onSignOut, onSuccess }: UseSignOutOptions = {}) {
+  
   const router = useRouter();
   const [isSigningOut, setIsSigningOut] = useState(false);
 

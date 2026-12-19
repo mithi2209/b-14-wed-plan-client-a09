@@ -22,7 +22,7 @@ const VendorServiceCardSkeleton = ({
         delay: index * 0.1,
         ease: "easeOut",
       }}
-      className="mx-auto w-full max-w-[400px] overflow-hidden rounded-2xl border border-beige/80 bg-white/75 shadow-[0_4px_18px_rgba(56,40,32,0.03)] dark:border-[#514033] dark:bg-[#30241C]/80"
+      className="mx-auto w-full overflow-hidden rounded-2xl border border-beige/80 bg-white/75 shadow-[0_4px_18px_rgba(56,40,32,0.03)] dark:border-[#514033] dark:bg-[#30241C]/80"
     >
       {/* Image Placeholder */}
       <div className="relative h-60 overflow-hidden bg-beige/70 dark:bg-[#49372B]/70">

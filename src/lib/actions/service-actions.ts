@@ -1,7 +1,11 @@
 // --Next.js Server Actions for frontend-triggered operations---# Service fetching and CRUD
 
+import getClientJwtToken from "@/lib/jwtTokens/clientJwt-token";
 
 import type { IBrowseService } from "@/features/services/serviceTypes/serviceTypes"
+
+
+
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_API_URL ;
 
@@ -40,23 +44,35 @@ export const getServices = async ():Promise<IBrowseService[]> => {
 
 // service details by id
 
+
 export const getServiceById = async (
-    id: string,
-  ): Promise<IBrowseService> => {
+  id: string,
+): Promise<IBrowseService> => {
 
   try {
+    
+    // Step 1: Get the JWT from Better Auth
+    const token = await getClientJwtToken();
+
+    // Step 2: Send the request with the JWT
     const response = await fetch(`${API_BASE_URL}/api/services/${id}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
       cache: "no-store",
     });
 
+    // Step 3: Check the response
     if (!response.ok) {
       throw new Error("Failed to fetch service details");
     }
 
+    // Step 4: Return the service data
     const data = await response.json();
 
     return data.service;
-  } 
+  }
   catch (error) {
     console.error("Error fetching service details:", error);
     throw error;
