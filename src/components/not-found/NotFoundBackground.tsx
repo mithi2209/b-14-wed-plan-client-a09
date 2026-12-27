@@ -10,11 +10,11 @@ const NotFoundBackground = () => {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-20 -z-10 size-[28rem] rounded-full border border-antique-gold/20"
+        className="pointer-events-none absolute -left-40 top-20 -z-10 size-112 rounded-full border border-antique-gold/20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 -z-10 size-[32rem] rounded-full border border-dashed border-antique-gold/15"
+        className="pointer-events-none absolute -right-40 bottom-0 -z-10 size-128 rounded-full border border-dashed border-antique-gold/15"
       />
     </>
   );

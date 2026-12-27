@@ -31,7 +31,7 @@ const ServiceSearch = ({
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search wedding services..."
           aria-label="Search services by name"
-          className="h-[50px] w-full rounded-xl border border-[#E5D7C6] bg-white/80 pl-11 pr-12 text-sm text-espresso outline-none transition-all duration-300 placeholder:text-[#A99A8B] hover:border-[#C7AD91] focus:border-antique-gold focus:ring-4 focus:ring-antique-gold/10 dark:border-[#514033] dark:bg-[#211912]/60 dark:text-[#F5EADF] dark:placeholder:text-soft-mocha dark:hover:border-[#8D7056] dark:focus:border-antique-gold"
+          className="h-12.5 w-full rounded-xl border border-[#E5D7C6] bg-white/80 pl-11 pr-12 text-sm text-espresso outline-none transition-all duration-300 placeholder:text-[#A99A8B] hover:border-[#C7AD91] focus:border-antique-gold focus:ring-4 focus:ring-antique-gold/10 dark:border-[#514033] dark:bg-dark-espresso/60 dark:text-[#F5EADF] dark:placeholder:text-soft-mocha dark:hover:border-[#8D7056] dark:focus:border-antique-gold"
         />
 
         {search && (

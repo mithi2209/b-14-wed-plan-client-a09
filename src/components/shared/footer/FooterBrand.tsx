@@ -14,13 +14,13 @@ const FooterBrand = () => {
           className="relative flex h-10 w-12 shrink-0 items-center"
           aria-hidden="true"
         >
-          <span className="footer-brand-ring absolute left-1 top-1.5 size-7 rounded-full border-[2.5px] border-[#D5A477]" />
+          <span className="footer-brand-ring absolute left-1 top-1.5 size-7 rounded-full border-[2.5px] border-antique-gold" />
           <span className="footer-brand-ring footer-brand-ring-delayed absolute left-4 top-1.5 size-7 rounded-full border-[2.5px] border-[#985B32]" />
         </span>
 
-        <span className="font-heading text-[26px] leading-none tracking-tight">
+        <span className="font-heading text-[26px] leading-none font-medium">
           <span className="text-[#321B12] dark:text-[#F5E4D3]">Wed</span>
-          <span className="text-[#985B32] dark:text-[#D9AD83]">Plan</span>
+          <span className="text-antique-gold dark:text-[#D9AD83]">Plan</span>
         </span>
       </Link>
 

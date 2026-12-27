@@ -15,6 +15,7 @@ interface BrowseServiceCardProps {
 }
 
 const BrowseServiceCard = ({ service }: BrowseServiceCardProps) => {
+  
   const reduceMotion = useReducedMotion();
 
   return (

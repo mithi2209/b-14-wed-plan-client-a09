@@ -23,6 +23,7 @@ const ServiceBookingCard = ({
   service,
   onBook,
 }: ServiceBookingCardProps) => {
+
   const reduceMotion = useReducedMotion();
 
   const formattedPrice = new Intl.NumberFormat("en-BD").format(
@@ -36,12 +37,12 @@ const ServiceBookingCard = ({
       className="relative overflow-hidden border border-[#DCC6A8] bg-white/75 p-6 shadow-[0_15px_50px_rgba(56,40,32,0.07)] backdrop-blur-xl dark:border-[#514033] dark:bg-[#30241C]/90 sm:p-8"
     >
       {/* Decorative background */}
-      <div className="pointer-events-none absolute -right-12 -top-12 size-36 rounded-full border border-[#B99A75]/20" />
+      <div className="pointer-events-none absolute -right-12 -top-12 size-36 rounded-full border border-antique-gold/20" />
 
       <div className="relative">
 
         {/* Label */}
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#A88C75]">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-soft-mocha">
           <Sparkles size={15} />
           Booking Details
         </div>
@@ -52,17 +53,17 @@ const ServiceBookingCard = ({
         </p>
 
         <div className="mt-2 flex flex-wrap items-baseline gap-2">
-          <span className="text-sm font-semibold text-[#A88C75]">
+          <span className="text-sm font-semibold text-soft-mocha">
             BDT
           </span>
 
-          <span className="text-3xl font-bold tracking-tight text-[#382820] dark:text-[#FAF6EF] sm:text-4xl">
+          <span className="text-3xl font-bold tracking-tight text-espresso dark:text-ivory sm:text-4xl">
             {formattedPrice}
           </span>
         </div>
 
         {service.priceType && (
-          <p className="mt-2 text-xs text-[#A88C75]">
+          <p className="mt-2 text-xs text-soft-mocha">
             {service.priceType}
           </p>
         )}
@@ -73,7 +74,7 @@ const ServiceBookingCard = ({
         <button
           type="button"
           onClick={onBook}
-          className="group flex w-full items-center justify-center gap-3 bg-[#382820] px-5 py-4 text-sm font-semibold text-[#FAF6EF] transition-all duration-300 hover:bg-[#705343] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99A75] focus-visible:ring-offset-2 dark:bg-[#B99A75] dark:text-[#211912] dark:hover:bg-[#D2B998] dark:focus-visible:ring-offset-[#30241C]"
+          className="group flex w-full items-center justify-center gap-3 bg-espresso px-5 py-4 text-sm font-semibold text-ivory transition-all duration-300 hover:bg-mocha focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 dark:bg-antique-gold dark:text-dark-espresso dark:hover:bg-[#D2B998] dark:focus-visible:ring-offset-[#30241C]"
         >
           <CalendarDays size={18} />
           Book This Service
@@ -91,15 +92,15 @@ const ServiceBookingCard = ({
         <div className="mt-7 space-y-4">
 
           <div className="flex items-center gap-3">
-            <CheckCircle2 size={17} className="shrink-0 text-[#A88C75]" />
-            <span className="text-xs text-[#705343] dark:text-[#C2AC98]">
+            <CheckCircle2 size={17} className="shrink-0 text-soft-mocha" />
+            <span className="text-xs text-mocha dark:text-[#C2AC98]">
               Direct service booking
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <ShieldCheck size={17} className="shrink-0 text-[#A88C75]" />
-            <span className="text-xs text-[#705343] dark:text-[#C2AC98]">
+            <ShieldCheck size={17} className="shrink-0 text-soft-mocha" />
+            <span className="text-xs text-mocha dark:text-[#C2AC98]">
               Connect with your wedding vendor
             </span>
           </div>

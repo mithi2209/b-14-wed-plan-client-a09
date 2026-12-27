@@ -40,12 +40,14 @@ const BrowseServices = () => {
 
         {/* Error state */}
         {!loading && error && (
-          <ServicesEmptyState
-            title="Couldn't load services"
-            description={error}
-            onRetry={refetch}
-            retryLabel="Try Again"
-          />
+          <div className="flex min-h-[55vh] items-center justify-center py-10">
+            <ServicesEmptyState
+              title="Couldn't load services"
+              description={error}
+              onRetry={refetch}
+              retryLabel="Try Again"
+            />
+          </div>
         )}
         {/* Services Loaded Successfully */}
         {!loading && !error && services.length > 0 && (
@@ -136,22 +138,26 @@ const BrowseServices = () => {
                 ))}
               </div>
             ) : (
-              <ServicesEmptyState
-                title="No matching services"
-                description="We couldn't find any services matching your search or filters. Try changing your selection."
-                onRetry={clearFilters}
-                retryLabel="Clear All Filters"
-              />
+              <div className="flex min-h-[40vh] items-center justify-center py-10">
+                <ServicesEmptyState
+                  title="No matching services"
+                  description="We couldn't find any services matching your search or filters. Try changing your selection."
+                  onRetry={clearFilters}
+                  retryLabel="Clear All Filters"
+                />
+              </div>
             )}
           </>
         )}
 
         {/* No Services in Database */}
         {!loading && !error && services.length === 0 && (
-          <ServicesEmptyState
-            title="No services available yet"
-            description="There are no wedding services to explore right now. Please check back soon."
-          />
+          <div className="flex min-h-[55vh] items-center justify-center py-10">
+            <ServicesEmptyState
+              title="No services available yet"
+              description="There are no wedding services to explore right now. Please check back soon."
+            />
+          </div>
         )}
       </div>
     </section>

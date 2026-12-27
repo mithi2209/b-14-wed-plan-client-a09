@@ -65,7 +65,17 @@ export const getServiceById = async (
 
     // Step 3: Check the response
     if (!response.ok) {
-      throw new Error("Failed to fetch service details");
+      const errorData = await response.json();
+
+      console.error("Service API error:", {
+        status: response.status,
+        response: errorData,
+        serviceId: id,
+      });
+
+      throw new Error(
+        errorData.message || "Failed to fetch service details"
+      );
     }
 
     // Step 4: Return the service data

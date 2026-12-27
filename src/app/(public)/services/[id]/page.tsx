@@ -16,15 +16,21 @@ export const metadata = createPageMetadata({
 
 
 
-const ServiceDetailsPage = () => {
+interface ServiceDetailsPageProps {
+  params: Promise<{
+    id: string;
+  }>;
+}
+
+const ServiceDetailsPage = async ({
+  params,
+}: ServiceDetailsPageProps) => {
+  const { id } = await params;
 
   return (
-   
-      <div>
-          <ServiceDetails/> 
-      </div>
- 
-
+    <div>
+      <ServiceDetails id={id} />
+    </div>
   );
 };
 

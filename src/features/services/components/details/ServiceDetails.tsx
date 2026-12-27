@@ -3,7 +3,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { authClient } from "@/lib/auth-client";
@@ -21,13 +21,15 @@ import ServiceDetailsNavigation from "./ServiceDetailsNavigation";
 import ServiceVendorProfileCard from "./ServiceVendorProfileCard";
 import ServiceDetailsIntroduction from "./ServiceDetailsIntroduction";
 
-const ServiceDetails = () => {
+interface ServiceDetailsProps {
+  id: string;
+}
+
+const ServiceDetails = ({ id }: ServiceDetailsProps)  => {
   
   const { data: session, isPending } = authClient.useSession();
 
   const router = useRouter();
-  const params = useParams<{ id: string }>();
-  const id = params.id;
 
   const reduceMotion = useReducedMotion();
 

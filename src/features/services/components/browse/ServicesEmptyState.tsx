@@ -11,13 +11,14 @@ const ServicesEmptyState = ({
   onRetry,
   retryLabel = "Try again",
 }: ServicesEmptyStateProps) => {
+
   return (
     <EmptyState
       eyebrow={eyebrow}
       title={title}
       description={description}
       icon={icon}
-      className="mx-auto max-w-2xl"
+      className="mx-4 lg:mx-auto  my-12 max-w-2xl sm:my-16 "
     >
       {onRetry ? (
         <button
