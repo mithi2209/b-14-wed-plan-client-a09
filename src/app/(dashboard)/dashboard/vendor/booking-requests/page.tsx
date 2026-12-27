@@ -1,4 +1,9 @@
+
 import { createPageMetadata } from "@/lib/pageMetadata";
+
+import VendorBookingRequests from "@/features/vendor/components/bookingRequestManage/VendorBookingRequests";
+
+
 
 export const metadata = createPageMetadata({
   title: "Booking Requests",
@@ -8,8 +13,16 @@ export const metadata = createPageMetadata({
   noIndex: true,
 });
 
+
 const ManageBookingRequest = () => {
-  return <div />;
+
+   return (
+
+    <main>
+      <VendorBookingRequests />
+    </main>
+    
+  );
 };
 
 export default ManageBookingRequest;
