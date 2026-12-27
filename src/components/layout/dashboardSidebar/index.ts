@@ -10,7 +10,7 @@ export {
   SidebarNavItem,
   SidebarUserPanel,
 } from "./components";
-export type { SidebarIconName } from "./lib/sidebarIcons";
-export { getSidebarIcon } from "./lib/sidebarIcons";
-export type { SidebarNavigationItem } from "./lib/sidebarNavUtils";
-export { isLinkActive } from "./lib/sidebarNavUtils";
+export type { SidebarIconName } from "./utils/sidebarIcons";
+export { getSidebarIcon } from "./utils/sidebarIcons";
+export type { SidebarNavigationItem } from "./utils/sidebarNavUtils";
+export { isLinkActive } from "./utils/sidebarNavUtils";
